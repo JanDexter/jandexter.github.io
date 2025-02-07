@@ -201,7 +201,7 @@ h1, h2, h3, h4, h5 {
 
 .timeline {
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: minmax(9.5em, auto) 1fr;
     gap: 1.5em;
     margin-top: 0;
     margin-bottom: 2em;
@@ -210,7 +210,8 @@ h1, h2, h3, h4, h5 {
 .timeline-date {
     font-weight: 700;
     color: var(--text-dark);
-    min-width: 7.5em;
+    min-width: 9.5em;
+    padding-right: 1em;
 }
 
 .more-info {
@@ -470,13 +471,13 @@ h1, h2, h3, h4, h5 {
     }
     
     .timeline {
-        grid-template-columns: auto 1fr;
+        grid-template-columns: minmax(8em, auto) 1fr;
         gap: 1em;
         margin-bottom: 1.5em;
     }
     
     .timeline-date {
-        min-width: 5em;
+        min-width: 8em;
         font-size: 0.9em;
     }
     
@@ -617,13 +618,14 @@ h1, h2, h3, h4, h5 {
     }
     
     .timeline {
-        gap: 0.5em;
+        grid-template-columns: minmax(7em, auto) 1fr;
+        gap: 0.75em;
         margin-top: 1.5em;
         margin-bottom: 1.25em;
     }
     
     .timeline-date {
-        min-width: 4.5em;
+        min-width: 7em;
         font-size: 0.85em;
     }
     
