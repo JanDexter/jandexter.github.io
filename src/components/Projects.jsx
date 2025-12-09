@@ -1,6 +1,4 @@
 import React, { useMemo, useState } from 'react';
-import coworkspaceCover from '../../img/project images/Co-Workspace and Study Hub Reservation System/Screenshot (8752).png';
-import week0Cover from '../../img/project images/Week0/Screenshot 2025-12-08 220717.png';
 
 const filters = ['All', 'Client Work', 'Open Source', 'Automation', 'Personal Project'];
 
@@ -21,7 +19,7 @@ const projectsData = [
       'Full reservation experience with payment gateway, Google sign-in, MFA, offline support, analytics, Wi-Fi credential issuance, and admin dashboards.',
     category: 'Client Work',
     stack: ['Laravel', 'Vue', 'MySQL', 'Tailwind'],
-    cover: coworkspaceCover
+    cover: '/img/project images/Co-Workspace and Study Hub Reservation System/Screenshot (8752).png'
   },
   {
     title: 'Automatic Invoice Generator',
@@ -37,7 +35,7 @@ const projectsData = [
     description: 'Week0 (pronounced as Week-Ko) is an ongoing personal project that transforms boring calendar data into aesthetic, high-resolution wallpapers. It allows users to import .ics files or manually enter their weekly routine, customize fonts, colors, and backgrounds, and then exports perfectly formatted graphics that automatically reflow to fit any device—from Instagram Stories to Desktop monitors.',
     category: 'Personal Project',
     stack: ['React', 'Tailwind CSS', 'HTML5 Canvas'],
-    cover: week0Cover
+    cover: '/img/project images/Week0/Screenshot 2025-12-08 220717.png'
   }
 ];
 

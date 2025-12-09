@@ -1,11 +1,5 @@
 ﻿import React, { useState } from 'react';
 import { scrollToSection } from '../utils/scrollToSection';
-import slide1 from '../../img/slideshow/IMG_1929.jpg';
-import slide2 from '../../img/slideshow/IMG_1943.jpg';
-import slide3 from '../../img/slideshow/IMG_9018.JPG';
-import slide4 from '../../img/slideshow/_DSC6081.JPG';
-import slide5 from '../../img/slideshow/_DSC6623.JPG';
-import slide6 from '../../img/slideshow/_MG_2560.jpg';
 
 const focusAreas = [
   'Product-minded full-stack engineering',
@@ -28,12 +22,12 @@ const collaborationModes = [
 ];
 
 const aboutSlides = [
-  { image: slide1, imageAlt: 'Slide 1' },
-  { image: slide2, imageAlt: 'Slide 2' },
-  { image: slide3, imageAlt: 'Slide 3' },
-  { image: slide4, imageAlt: 'Slide 4' },
-  { image: slide5, imageAlt: 'Slide 5' },
-  { image: slide6, imageAlt: 'Slide 6' }
+  { image: '/img/slideshow/IMG_1929.jpg', imageAlt: 'Slide 1' },
+  { image: '/img/slideshow/IMG_1943.jpg', imageAlt: 'Slide 2' },
+  { image: '/img/slideshow/IMG_9018.JPG', imageAlt: 'Slide 3' },
+  { image: '/img/slideshow/_DSC6081.JPG', imageAlt: 'Slide 4' },
+  { image: '/img/slideshow/_DSC6623.JPG', imageAlt: 'Slide 5' },
+  { image: '/img/slideshow/_MG_2560.jpg', imageAlt: 'Slide 6' }
 ];
 
 const About = () => {
