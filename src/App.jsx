@@ -27,9 +27,9 @@ function App() {
       <main className="relative z-10 pt-[5.625rem]">
         <Hero />
         <About />
+        <Projects />
         <Education />
         <Experience />
-        <Projects />
         <Skills />
       </main>
 

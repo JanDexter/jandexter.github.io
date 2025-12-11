@@ -21,6 +21,17 @@ const Header = () => {
   };
 
   useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (isDropdownOpen && !event.target.closest('.dropdown-container')) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isDropdownOpen]);
+
+  useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -71,18 +82,33 @@ const Header = () => {
               </a>
             ))}
           </nav>
-          <nav className="md:hidden flex gap-3 text-xs font-semibold font-montserrat text-text-dark/70">
-            {['about', 'projects'].map((id) => (
-              <a
-                key={id}
-                href={`#${id}`}
-                onClick={(event) => handleNavClick(event, id)}
-                className="px-3 py-1 rounded-full bg-white/80 border border-white/60"
-              >
-                {id.charAt(0).toUpperCase() + id.slice(1)}
-              </a>
-            ))}
-          </nav>
+          <div className="md:hidden relative dropdown-container">
+            <button
+              onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+              className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-white/60 text-xs font-semibold font-montserrat text-text-dark/70"
+            >
+              Menu
+              <i className={`fas fa-caret-${isDropdownOpen ? 'up' : 'down'} transition-transform`}></i>
+            </button>
+            {isDropdownOpen && (
+              <div className="absolute right-0 mt-2 w-40 rounded-lg bg-white/95 backdrop-blur-lg border border-white/70 shadow-lg overflow-hidden">
+                {['about', 'education', 'experience', 'projects', 'skills'].map((id) => (
+                  <a
+                    key={id}
+                    href={`#${id}`}
+                    onClick={(event) => handleNavClick(event, id)}
+                    className={`block px-4 py-2 text-sm font-montserrat transition-colors ${
+                      activeSection === id 
+                        ? 'bg-primary-blue/10 text-primary-blue' 
+                        : 'text-text-dark/80 hover:bg-gray-100'
+                    }`}
+                  >
+                    {id.charAt(0).toUpperCase() + id.slice(1)}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
           <a
             href="mailto:diazjandexter@gmail.com"
             className="inline-flex items-center gap-2 rounded-full bg-primary-yellow text-text-dark font-montserrat text-sm font-semibold tracking-wide px-4 py-2 shadow-[0_18px_30px_rgba(252,211,77,0.35)] transition-all duration-300 hover:-translate-y-0.5"
