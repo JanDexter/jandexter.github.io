@@ -29,7 +29,7 @@ const admuExperience = [
 
 const externalOrgs = [
   { period: "2025-Present", role: "Content and Documentation Lead, PWA Pilipinas - Davao" },
-  { period: "2025-Present", role: "Marketing Volunteer, Google Developer Group Davao" },
+  { period: "2025", role: "Lead Copywriter and Marketing Volunteer, Google Developer Group Davao" },
   { period: "2025", role: "Probe Lead (Communications), NASA Space Apps Challenge Davao" },
   { period: "2022-2023", role: "Memberships Committee Member, Youth Advocates for Climate Action Philippines" },
   { period: "2021-2022", role: "Member, kowd.dev" }

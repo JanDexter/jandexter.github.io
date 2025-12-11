@@ -31,7 +31,7 @@ const projectsData = [
   },
   {
     title: 'Week0 Weekly Schedule Designer',
-    url: null,
+    url: 'https://week0-design.vercel.app',
     description: 'Week0 (pronounced as Week-Ko) is an ongoing personal project that transforms boring calendar data into aesthetic, high-resolution wallpapers. It allows users to import .ics files or manually enter their weekly routine, customize fonts, colors, and backgrounds, and then exports perfectly formatted graphics that automatically reflow to fit any device—from Instagram Stories to Desktop monitors.',
     category: 'Personal Project',
     stack: ['React', 'Tailwind CSS', 'HTML5 Canvas'],
