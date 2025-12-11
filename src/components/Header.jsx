@@ -12,9 +12,12 @@ const navLinks = [
 
 const Header = () => {
   const [activeSection, setActiveSection] = useState('home');
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  
   const handleNavClick = (event, targetId) => {
     event.preventDefault();
     scrollToSection(targetId);
+    setIsDropdownOpen(false);
   };
 
   useEffect(() => {
