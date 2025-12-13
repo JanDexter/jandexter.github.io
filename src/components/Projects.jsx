@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 
-const filters = ['All', 'Client Work', 'Open Source', 'Automation', 'Personal Project'];
+const filters = ['All', 'Client Work', 'Open Source', 'Automation', 'UI/UX', 'Personal Project'];
 
 const projectsData = [
   {
@@ -20,6 +20,33 @@ const projectsData = [
     category: 'Client Work',
     stack: ['Laravel', 'Vue', 'MySQL', 'Tailwind'],
     cover: '/img/project images/Co-Workspace and Study Hub Reservation System/Screenshot (8752).png'
+  },
+  {
+    title: 'AutoTech Redesign',
+    url: 'https://www.figma.com/design/h8LNYZGNU4dioTohQEZDjn/AutoTech?node-id=1-236&t=xKg6DCoIliRVbqgb-1',
+    description:
+      'Complete UI/UX redesign of an automotive platform, focusing on modern aesthetics and improved user experience.',
+    category: 'UI/UX',
+    stack: ['Figma', 'UI Design', 'UX Research'],
+    cover: '/img/project images/AutoTech/AutoTech Dashboard.png'
+  },
+  {
+    title: 'Co-Z',
+    url: 'https://www.figma.com/design/l4y9AdatUEuo3qbfOlxMen/Co-Z-Design?node-id=298-6839&t=jElQTgqorfPwk48s-1',
+    description:
+      'Design system and user interface for a collaborative workspace platform, emphasizing intuitive navigation and modern design patterns.',
+    category: 'UI/UX',
+    stack: ['Figma', 'UI Design', 'Design Systems'],
+    cover: '/img/project images/Co-Workspace and Study Hub Reservation System/Screenshot (8921).png'
+  },
+  {
+    title: 'P&G Rebrand and Redesign',
+    url: 'https://www.figma.com/design/wZJiMcNDfI7XAlp1qXxvqH/PG?node-id=161-328&t=Dy37BZO3qyrsYG8n-1',
+    description:
+      'Comprehensive rebranding and redesign project featuring modern visual identity and enhanced user experience.',
+    category: 'UI/UX',
+    stack: ['Figma', 'Branding', 'UI Design'],
+    cover: '/img/project images/PG/PG-HOME-hero.png'
   },
   {
     title: 'Automatic Invoice Generator',
