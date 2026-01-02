@@ -11,7 +11,7 @@ const socialLinks = [
   { href: 'mailto:diazjandexter@gmail.com', icon: 'fas fa-envelope', label: 'Email JD' },
   { href: 'https://www.facebook.com/jan.dexter.23/', icon: 'fab fa-facebook-f', label: 'Facebook' },
   { href: 'https://instagram.com/jandexterdiaz', icon: 'fab fa-instagram', label: 'Instagram' },
-  { href: 'https://www.linkedin.com/in/jan-dexter-d/', icon: 'fab fa-linkedin-in', label: 'LinkedIn' },
+  { href: 'https://www.linkedin.com/in/jan-dexter/', icon: 'fab fa-linkedin-in', label: 'LinkedIn' },
   { href: 'https://github.com/JanDexter', icon: 'fab fa-github', label: 'GitHub' }
 ];
 
