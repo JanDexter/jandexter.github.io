@@ -37,7 +37,7 @@ const externalOrgs = [
 
 const pshsExperience = [
   { period: "2019-2022", role: "Commission Head for Media Arts, Student Alliance" },
-  { period: "2019-2021", role: "Competitive Programmer" },
+  { period: "2019-2021", role: "Competitive Programmer, National Olympiad in Informatics" },
   { period: "2019-2020", role: "Media Arts Head, Film Society" },
   { period: "2019-2020", role: "Writer and Video Editor, TV Broadcasting Club" },
   { period: "2019-2020", role: "Member, UNESCO" },
