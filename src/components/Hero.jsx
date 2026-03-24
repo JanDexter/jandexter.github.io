@@ -33,10 +33,10 @@ const Hero = () => {
           <div className="text-white space-y-8">
             <div>
               <h1 className="text-[3.25rem] leading-tight font-extrabold font-poppins">
-                JAN DEXTER <br className="hidden sm:block" /> N. DIAZ
+                JAN DEXTER <br className="hidden sm:block" /> DIAZ
               </h1>
               <p className="text-lg font-montserrat text-white/80 mt-4 max-w-xl">
-                Full-stack developer and digital artist crafting performant products enriched with visual storytelling.
+                Freelance Software Engineer, cloud enthusiast and digital artist crafting performant products enriched with visual storytelling.
                 Currently based in Davao City, collaborating with startups, student organizations, and NGOs.
               </p>
             </div>
@@ -95,8 +95,8 @@ const Hero = () => {
             <div className="floating-card floating-card--primary">
               <p className="text-xs uppercase tracking-[0.4em] text-white/70">Current Focus</p>
               <p className="text-sm font-semibold leading-relaxed">
-                Graph Theory Systems &
-                <span className="text-primary-yellow"> UX Engineering</span>
+                Cloud Engineering &
+                <span className="text-primary-yellow"> Embedded Systems</span>
               </p>
             </div>
           </div>

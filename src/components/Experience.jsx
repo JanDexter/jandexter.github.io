@@ -4,7 +4,7 @@ const professionalExperience = [
   { period: "2020-Present", role: "Freelance Graphic Designer" },
   { period: "2020-Present", role: "Freelance Digital Illustrator" },
   { period: "2021-2023", role: "Freelance Data Analyst" },
-  { period: "2025-Present", role: "Freelance Full-Stack Developer" }
+  { period: "2025-Present", role: "Freelance Software Engineer" }
 ];
 
 const adduExperience = [
