@@ -23,11 +23,6 @@ const Hero = () => {
 
   return (
     <section id="home" className="relative bg-primary-blue overflow-hidden -mt-[5.625rem] pt-32 pb-24">
-      <div className="absolute inset-0 opacity-40" aria-hidden="true">
-        <div className="hero-blur hero-blur--one"></div>
-        <div className="hero-blur hero-blur--two"></div>
-      </div>
-
       <div className="max-w-[90em] mx-auto px-6 lg:px-20 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_420px] gap-16 items-center">
           <div className="text-white space-y-8">
@@ -45,7 +40,7 @@ const Hero = () => {
               <a
                 href="#projects"
                 onClick={handleProjectsClick}
-                className="group inline-flex items-center gap-3 rounded-full bg-primary-yellow text-text-dark font-poppins font-semibold px-6 py-3 text-sm uppercase tracking-[0.3em] shadow-[0_15px_25px_rgba(252,211,77,0.35)] transition-transform duration-300 hover:-translate-y-1"
+                className="group inline-flex items-center gap-3 rounded-full bg-primary-yellow text-text-dark font-poppins font-semibold px-6 py-3 text-sm uppercase tracking-[0.3em] transition-transform duration-300 hover:-translate-y-1"
               >
                 View Projects
                 <i className="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>

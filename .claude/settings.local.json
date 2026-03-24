@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/Jade/Documents/Jade''''''''s Stuff/**)",
+      "Bash(npm install:*)"
+    ]
+  }
+}

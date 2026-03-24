@@ -17,27 +17,22 @@ function App() {
 
   return (
     <div className="relative min-h-screen bg-bg-cream overflow-hidden">
-      <div className="pointer-events-none absolute inset-0">
-        <span className="gradient-blob gradient-blob--one" aria-hidden="true"></span>
-        <span className="gradient-blob gradient-blob--two" aria-hidden="true"></span>
-      </div>
-
       <Header />
 
       <main className="relative z-10 pt-[5.625rem]">
         <Hero />
         <About />
-        <Projects />
-        <Education />
         <Experience />
+        <Projects />
         <Skills />
+        <Education />
       </main>
 
-      <footer className="relative z-10 bg-gradient-to-b from-primary-blue to-dark-blue text-white py-12 mt-16">
-        <div className="max-w-[90em] mx-auto px-20">
+      <footer className="relative z-10 bg-dark-blue text-white py-12 mt-16">
+        <div className="max-w-[90em] mx-auto px-6 lg:px-20">
           <div className="text-sm font-montserrat uppercase tracking-[0.5em] mb-4">Stay Connected</div>
           <div className="flex flex-wrap gap-6 mb-8 text-sm font-montserrat">
-            {['about', 'education', 'experience', 'projects', 'skills'].map((section) => (
+            {['about', 'experience', 'projects', 'skills', 'education'].map((section) => (
               <a
                 key={section}
                 href={`#${section}`}
@@ -49,7 +44,7 @@ function App() {
             ))}
           </div>
           <div className="border-t border-white/20 pt-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <p className="font-montserrat text-sm">© 2025 Jan Dexter Diaz. All Rights Reserved.</p>
+            <p className="font-montserrat text-sm">&copy; 2025 Jan Dexter Diaz. All Rights Reserved.</p>
             <a
               href="mailto:diazjandexter@gmail.com"
               className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] hover:text-primary-yellow transition-colors"

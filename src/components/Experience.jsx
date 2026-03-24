@@ -51,7 +51,7 @@ const TimelineSection = ({ title, data }) => (
     <h3 className="text-lg font-bold text-text-dark font-poppins tracking-wide uppercase mb-3">
       {title}
     </h3>
-    <div className="rounded-2xl bg-white shadow-[0_12px_30px_rgba(34,31,140,0.08)] border border-primary-blue/10 overflow-hidden">
+    <div className="rounded-2xl bg-white shadow-sm border border-gray-200 overflow-hidden">
       {data.map((item, index) => (
         <div
           key={index}

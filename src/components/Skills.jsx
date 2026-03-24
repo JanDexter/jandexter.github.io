@@ -151,10 +151,10 @@ const Skills = () => {
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-10">
-          {skillCategories.map((category, index) => (
+          {skillCategories.map((category) => (
             <div
               key={category.title}
-              className="rounded-2xl bg-white border border-primary-blue/10 shadow-[0_12px_30px_rgba(34,31,140,0.08)] p-8 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_25px_45px_rgba(34,31,140,0.16)]"
+              className="rounded-2xl bg-white border border-gray-200 shadow-sm p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
             >
               <h3 className="text-xl font-bold text-text-dark font-poppins text-center mb-6">
                 {category.title}
@@ -169,7 +169,7 @@ const Skills = () => {
                       <img
                         src={skill.iconSrc}
                         alt={skill.label}
-                        className="w-12 h-12 object-contain drop-shadow-sm"
+                        className="w-12 h-12 object-contain"
                         loading="lazy"
                       />
                     ) : (
@@ -193,7 +193,7 @@ const Skills = () => {
             {capabilityGroups.map((group) => (
               <div
                 key={group.title}
-                className="rounded-2xl bg-white border border-primary-blue/15 p-6 shadow-[0_8px_24px_rgba(34,31,140,0.08)]"
+                className="rounded-2xl bg-white border border-gray-200 p-6 shadow-sm"
               >
                 <p className="font-poppins text-base font-semibold text-text-dark">
                   {group.title}

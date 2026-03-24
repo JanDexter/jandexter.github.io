@@ -24,7 +24,7 @@ const Education = () => {
       <div className="max-w-[90em] mx-auto px-6 lg:px-20">
         <h2 className="text-2xl font-bold text-text-dark mb-6 font-poppins">Education History</h2>
 
-        <div className="rounded-2xl bg-white shadow-[0_12px_30px_rgba(34,31,140,0.08)] border border-primary-blue/10 overflow-hidden">
+        <div className="rounded-2xl bg-white shadow-sm border border-gray-200 overflow-hidden">
           {educationData.map((edu, index) => (
             <div
               key={index}

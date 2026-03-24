@@ -89,7 +89,7 @@ const Projects = () => {
               onClick={() => setActiveFilter(filter)}
               className={`px-4 py-2 rounded-full border text-sm font-montserrat transition-all duration-300 ${
                 activeFilter === filter
-                  ? 'bg-primary-blue text-white border-primary-blue shadow-[0_15px_25px_rgba(34,31,140,0.2)]'
+                  ? 'bg-primary-blue text-white border-primary-blue'
                   : 'border-text-dark/20 text-text-dark/70 hover:border-primary-blue hover:text-primary-blue'
               }`}
             >
@@ -102,10 +102,10 @@ const Projects = () => {
           {filteredProjects.map((project) => (
             <article
               key={project.title}
-              className="group h-full rounded-3xl bg-white border border-primary-blue/10 shadow-[0_18px_40px_rgba(34,31,140,0.08)] overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-2 hover:border-primary-blue/50 hover:shadow-[0_25px_45px_rgba(34,31,140,0.18)]"
+              className="group h-full rounded-3xl bg-white border border-gray-200 shadow-sm overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-2 hover:shadow-md"
             >
               {project.cover ? (
-                <div className="w-full h-48 bg-gradient-to-br from-primary-blue/10 via-white/30 to-primary-yellow/30">
+                <div className="w-full h-48 bg-gray-50">
                   <img
                     src={project.cover}
                     alt={`${project.title} preview`}
@@ -114,7 +114,7 @@ const Projects = () => {
                   />
                 </div>
               ) : (
-                <div className="w-full h-48 bg-gradient-to-br from-primary-blue/10 via-primary-blue/5 to-primary-yellow/10 flex items-center justify-center">
+                <div className="w-full h-48 bg-gray-50 flex items-center justify-center">
                   <i className="fas fa-code text-6xl text-primary-blue/20"></i>
                 </div>
               )}

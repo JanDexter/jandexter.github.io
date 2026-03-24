@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { scrollToSection } from '../utils/scrollToSection';
 
 const focusAreas = [
@@ -87,7 +87,7 @@ const About = () => {
               <button
                 type="button"
                 onClick={() => goToSlide('prev')}
-                className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/80 text-text-dark w-9 h-9 flex items-center justify-center backdrop-blur hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue z-20"
+                className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/80 text-text-dark w-9 h-9 flex items-center justify-center hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue z-20"
                 aria-label="Previous spotlight"
               >
                 <i className="fas fa-chevron-left"></i>
@@ -95,7 +95,7 @@ const About = () => {
               <button
                 type="button"
                 onClick={() => goToSlide('next')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/80 text-text-dark w-9 h-9 flex items-center justify-center backdrop-blur hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue z-20"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/80 text-text-dark w-9 h-9 flex items-center justify-center hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue z-20"
                 aria-label="Next spotlight"
               >
                 <i className="fas fa-chevron-right"></i>
@@ -116,7 +116,7 @@ const About = () => {
           </article>
 
           <div className="flex flex-col h-full">
-            <aside className="rounded-3xl bg-primary-blue text-white p-8 shadow-[0_20px_40px_rgba(34,31,140,0.3)] flex flex-col gap-6 h-full">
+            <aside className="rounded-3xl bg-primary-blue text-white p-8 flex flex-col gap-6 h-full">
               <div>
                 <p className="text-sm uppercase tracking-[0.4em] text-white/70">Beyond the resume</p>
                 <p className="text-2xl font-semibold font-poppins">How I plug into teams</p>
@@ -166,7 +166,7 @@ const About = () => {
               <button
                 type="button"
                 onClick={handleMoreSkills}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-primary-yellow text-text-dark font-montserrat text-xs font-semibold uppercase tracking-[0.4em] px-5 py-3 shadow-[0_15px_30px_rgba(252,211,77,0.35)] transition-transform duration-300 hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-primary-yellow text-text-dark font-montserrat text-xs font-semibold uppercase tracking-[0.4em] px-5 py-3 transition-transform duration-300 hover:-translate-y-0.5"
               >
                 See working style
                 <i className="fas fa-arrow-right text-xs"></i>
