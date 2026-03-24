@@ -3,11 +3,14 @@ import React from 'react';
 const professionalExperience = [
   { period: "2020-Present", role: "Freelance Graphic Designer" },
   { period: "2020-Present", role: "Freelance Digital Illustrator" },
-  { period: "2021-2023", role: "Freelance Data Analyst" },
+  { period: "2021-2025", role: "Freelance Data Analyst" },
   { period: "2025-Present", role: "Freelance Software Engineer" }
 ];
 
 const adduExperience = [
+  { period: "2026-Present", role: "Cloud Club Lead, AWS Learning Club - ACCESS" },
+  { period: "2026-Present", role: "Executive Vice President, Ateneo Circle of Computer Enthusiasts for Study and Success (ACCESS)" },
+  { period: "2026-Present", role: "DevOps Engineer, SAMAHAN Systems Development (SYSDEV)" },
   { period: "2025-2026", role: "President, Ateneo Circle of Computer Enthusiasts for Study and Success (ACCESS)" },
   { period: "2025-2026", role: "Academic Affairs Head, Computer Studies Student Executive Council" },
   { period: "2025-2026", role: "Creatives Head, SAMAHAN Systems Development (SYSDEV)" },
