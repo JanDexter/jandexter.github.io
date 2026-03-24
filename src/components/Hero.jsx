@@ -31,7 +31,7 @@ const Hero = () => {
                 JAN DEXTER <br className="hidden sm:block" /> DIAZ
               </h1>
               <p className="text-lg font-montserrat text-white/80 mt-4 max-w-xl">
-                Freelance Software Engineer, cloud enthusiast and digital artist crafting performant products enriched with visual storytelling.
+                Freelance software engineer, cloud enthusiast and digital artist crafting performant products enriched with visual storytelling.
                 Currently based in Davao City, collaborating with startups, student organizations, and NGOs.
               </p>
             </div>
