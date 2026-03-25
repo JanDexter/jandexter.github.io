@@ -55,6 +55,7 @@ const Header = () => {
   }, []);
 
   return (
+    <>
     <header className="fixed top-0 left-0 w-full z-40">
       <div className="max-w-[90em] mx-auto px-4 sm:px-8 lg:px-20">
         <div className="mt-6 flex items-center justify-between rounded-full bg-white/90 backdrop-blur-md border border-gray-200 shadow-sm px-6 py-3">
@@ -125,6 +126,7 @@ const Header = () => {
     </header>
 
     <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
+    </>
   );
 };
 
