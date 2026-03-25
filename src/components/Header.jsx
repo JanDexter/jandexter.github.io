@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { scrollToSection } from '../utils/scrollToSection';
+import ContactModal from './ContactModal';
 
 const navLinks = [
   { id: 'home', label: 'Home' },
@@ -14,6 +15,7 @@ const navLinks = [
 const Header = () => {
   const [activeSection, setActiveSection] = useState('home');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isContactOpen, setIsContactOpen] = useState(false);
 
   const handleNavClick = (event, targetId) => {
     event.preventDefault();
@@ -110,16 +112,19 @@ const Header = () => {
               </div>
             )}
           </div>
-          <a
-            href="mailto:diazjandexter@gmail.com"
+          <button
+            type="button"
+            onClick={() => setIsContactOpen(true)}
             className="inline-flex items-center gap-2 rounded-full bg-primary-yellow text-text-dark font-montserrat text-sm font-semibold tracking-wide px-4 py-2 transition-all duration-300 hover:-translate-y-0.5"
           >
             Let's Connect
             <i className="fas fa-arrow-up-right-from-square text-xs"></i>
-          </a>
+          </button>
         </div>
       </div>
     </header>
+
+    <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
   );
 };
 

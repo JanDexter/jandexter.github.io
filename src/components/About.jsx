@@ -37,7 +37,7 @@ const About = () => {
   }, []);
 
   return (
-    <section id="about" className="bg-bg-cream pt-24 pb-12">
+    <section id="about" className="relative bg-bg-cream pt-24 pb-12">
       <div className="max-w-[90em] mx-auto px-6 lg:px-20">
         <div className="flex flex-col gap-3 mb-8">
           <p className="text-sm font-semibold tracking-[0.4em] uppercase text-primary-blue font-montserrat">About Me</p>
@@ -94,15 +94,21 @@ const About = () => {
             </div>
           </div>
 
-          <div className="p-8 lg:p-10 flex flex-col justify-center gap-5">
-            <p className="text-base text-text-dark/90 leading-[1.9] font-montserrat">
-              I'm JD — a developer, illustrator, and community builder. I thrive in the sweet spot between product thinking and execution,
-              building and selling the software solutions teams actually run on instead of static playbooks. My work spans full-stack development, operational automation, and creative & executive leadership for communities and NGOs.
+          <div className="p-8 lg:p-10 flex flex-col justify-center gap-6">
+            <p className="text-lg text-text-dark leading-[1.85] font-montserrat">
+              I'm <span className="font-bold text-primary-blue">JD</span> — a developer, illustrator, and community builder. I thrive in the sweet spot between{' '}
+              <span className="font-semibold text-text-dark">product thinking</span> and{' '}
+              <span className="font-semibold text-text-dark">execution</span>,
+              building and selling the software solutions teams actually run on instead of static playbooks.
             </p>
+            <p className="text-sm text-text-dark/60 leading-relaxed font-montserrat">
+              My work spans full-stack development, operational automation, and creative & executive leadership for communities and NGOs.
+            </p>
+            <div className="w-12 h-px bg-primary-blue/30"></div>
             <ul className="grid gap-3 sm:grid-cols-2">
               {focusAreas.map((item) => (
                 <li key={item} className="flex items-start gap-3 font-montserrat text-sm text-text-dark/80">
-                  <span className="mt-1 inline-flex h-2 w-2 rounded-full bg-primary-blue"></span>
+                  <span className="mt-1.5 inline-flex h-1.5 w-1.5 rounded-full bg-primary-blue shrink-0"></span>
                   {item}
                 </li>
               ))}

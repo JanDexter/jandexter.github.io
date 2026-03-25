@@ -45,13 +45,6 @@ const Hero = () => {
                 View Projects
                 <i className="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
               </a>
-              <a
-                href="mailto:diazjandexter@gmail.com"
-                className="inline-flex items-center gap-3 rounded-full border border-white/50 px-6 py-3 font-montserrat text-sm uppercase tracking-[0.3em] hover:bg-white/10 transition"
-              >
-                Let's collaborate
-                <i className="fas fa-star text-xs"></i>
-              </a>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
