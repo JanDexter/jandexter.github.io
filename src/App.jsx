@@ -4,6 +4,7 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Education from './components/Education';
 import Experience from './components/Experience';
+import Insights from './components/Insights';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
 import ScrollToTopButton from './components/ScrollToTopButton';
@@ -23,6 +24,7 @@ function App() {
         <Hero />
         <About />
         <Experience />
+        <Insights />
         <Projects />
         <Skills />
         <Education />
@@ -32,7 +34,7 @@ function App() {
         <div className="max-w-[90em] mx-auto px-6 lg:px-20">
           <div className="text-sm font-montserrat uppercase tracking-[0.5em] mb-4">Stay Connected</div>
           <div className="flex flex-wrap gap-6 mb-8 text-sm font-montserrat">
-            {['about', 'experience', 'projects', 'skills', 'education'].map((section) => (
+            {['about', 'experience', 'insights', 'projects', 'skills', 'education'].map((section) => (
               <a
                 key={section}
                 href={`#${section}`}

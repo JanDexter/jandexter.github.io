@@ -49,6 +49,60 @@ const projectsData = [
     cover: '/img/project images/PG/PG-HOME-hero.png'
   },
   {
+    title: 'UniVents',
+    url: null,
+    description:
+      'All-in-one university events platform with attendance tracking, event registration, and an integrated attendance system — deployed on the university\'s own server infrastructure.',
+    category: 'Client Work',
+    stack: ['Full-Stack', 'Server'],
+    cover: null
+  },
+  {
+    title: 'Odoo AI Invoice Extractor',
+    url: null,
+    description:
+      'Odoo ERP module that uses AI to automatically extract and populate invoice data from uploaded documents, eliminating manual data entry and reducing processing time.',
+    category: 'Automation',
+    stack: ['Python', 'Odoo', 'PostgreSQL'],
+    cover: null
+  },
+  {
+    title: 'istorya',
+    url: null,
+    description:
+      'A local-first AI chatbot powered by open-source LLMs — runs entirely on-device for full privacy, with a clean interface designed to be approachable for non-technical users. Currently in development.',
+    category: 'Personal Project',
+    stack: ['Python', 'LLMs'],
+    cover: null
+  },
+  {
+    title: "Tina's Wellness Clinic Web App",
+    url: null,
+    description:
+      'Client-facing web application for an aesthetics clinic, featuring appointment booking and management tools that streamline the scheduling experience for both staff and patients.',
+    category: 'Client Work',
+    stack: ['Full-Stack', 'Web'],
+    cover: null
+  },
+  {
+    title: 'SAMAHAN SYSDEV Website',
+    url: null,
+    description:
+      'Official website for the SAMAHAN Systems Development organization. Led the end-to-end UI/UX design and front-end development to establish a cohesive digital presence for the org.',
+    category: 'Client Work',
+    stack: ['Figma', 'UI/UX', 'Front-End'],
+    cover: null
+  },
+  {
+    title: 'DeMilked Website Redesign',
+    url: null,
+    description:
+      'High-fidelity Figma redesign of the DeMilked website, focusing on improved visual hierarchy, cleaner content layout, and a more intuitive user flow for creative content discovery.',
+    category: 'UI/UX',
+    stack: ['Figma', 'Branding'],
+    cover: null
+  },
+  {
     title: 'Automatic Invoice Generator',
     url: null,
     description: 'Automated invoice creation and email dispatch for tournaments using Google Workspace automations.',
@@ -78,7 +132,7 @@ const Projects = () => {
       <div className="max-w-[90em] mx-auto px-6 lg:px-20">
         <h2 className="text-2xl font-bold text-text-dark font-poppins">Projects</h2>
         <p className="text-text-dark/70 font-montserrat mt-2 mb-8">
-          A few highlights that showcase how I blend product, engineering, and operations work.
+          7+ products shipped across web, automation, UI/UX, and open source.
         </p>
 
         <div className="flex flex-wrap gap-3 mb-10">
