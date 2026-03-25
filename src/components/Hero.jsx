@@ -2,7 +2,7 @@ import React from 'react';
 import { scrollToSection } from '../utils/scrollToSection';
 
 const stats = [
-  { value: '18+', label: 'End-to-end builds launched' },
+  { value: '7+', label: 'End-to-end builds launched' },
   { value: '12', label: 'Leadership roles held' },
   { value: '~2h', label: 'Average response time' }
 ];
