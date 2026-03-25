@@ -72,7 +72,7 @@ const projectsData = [
     description:
       'A local-first AI chatbot powered by open-source LLMs — runs entirely on-device for full privacy, with a clean interface designed to be approachable for non-technical users. Currently in development.',
     category: 'Personal Project',
-    stack: ['Python', 'LLMs'],
+    stack: ['Flutter', 'LLMs'],
     cover: null
   },
   {
