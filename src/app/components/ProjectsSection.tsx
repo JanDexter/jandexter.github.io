@@ -1,0 +1,285 @@
+import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { useInView } from "./useInView";
+import { ExternalLink, Github, ChevronRight, Code } from "lucide-react";
+
+const filters = ["All", "Client Work", "Open Source", "Automation", "UI/UX", "Personal Project"];
+
+const projects = [
+  {
+    id: 1,
+    title: "Odoo Hotel Addon",
+    tag: "Open Source",
+    description:
+      "Developed an Odoo module covering reservations, billing, inventory, and customer success workflows with custom dashboards.",
+    tech: ["Python", "Odoo", "PostgreSQL"],
+    url: "https://github.com/JanDexter/Odoo-hotel-addon",
+    cover: null,
+    color: "#C8FF00",
+  },
+  {
+    id: 2,
+    title: "Co-Workspace and Study Hub Reservation System",
+    tag: "Client Work",
+    description:
+      "Full reservation experience with payment gateway, Google sign-in, MFA, offline support, analytics, Wi-Fi credential issuance, and admin dashboards.",
+    tech: ["Laravel", "Vue", "MySQL", "Tailwind"],
+    url: null,
+    cover: "/img/project images/Co-Workspace and Study Hub Reservation System/Screenshot (8752).png",
+    color: "#00D4FF",
+  },
+  {
+    id: 3,
+    title: "AutoTech Redesign",
+    tag: "UI/UX",
+    description: "Complete UI/UX redesign of an automotive platform, focusing on modern aesthetics and improved user experience.",
+    tech: ["Figma", "UI Design", "UX Research"],
+    url: "https://www.figma.com/design/h8LNYZGNU4dioTohQEZDjn/AutoTech?node-id=1-236&t=xKg6DCoIliRVbqgb-1",
+    cover: "/img/project images/AutoTech/AutoTech Dashboard.png",
+    color: "#FF3366",
+  },
+  {
+    id: 4,
+    title: "Co-Z",
+    tag: "UI/UX",
+    description: "Design system and user interface for a collaborative workspace platform, emphasizing intuitive navigation and modern design patterns.",
+    tech: ["Figma", "UI Design", "Design Systems"],
+    url: "https://www.figma.com/design/l4y9AdatUEuo3qbfOlxMen/Co-Z-Design?node-id=298-6839&t=jElQTgqorfPwk48s-1",
+    cover: "/img/project images/Co-Workspace and Study Hub Reservation System/Screenshot (8921).png",
+    color: "#FFB800",
+  },
+  {
+    id: 5,
+    title: "P&G Rebrand and Redesign",
+    tag: "UI/UX",
+    description: "Comprehensive rebranding and redesign project featuring modern visual identity and enhanced user experience.",
+    tech: ["Figma", "Branding", "UI Design"],
+    url: "https://www.figma.com/design/wZJiMcNDfI7XAlp1qXxvqH/PG?node-id=161-328&t=Dy37BZO3qyrsYG8n-1",
+    cover: "/img/project images/PG/PG-HOME-hero.png",
+    color: "#A855F7",
+  },
+  {
+    id: 6,
+    title: "UniVents",
+    tag: "Client Work",
+    description:
+      "All-in-one university events platform with attendance tracking, event registration, and an integrated attendance system deployed on the university's own server infrastructure.",
+    tech: ["Full-Stack", "Server"],
+    url: null,
+    cover: null,
+    color: "#C8FF00",
+  },
+  {
+    id: 7,
+    title: "Odoo AI Invoice Extractor",
+    tag: "Automation",
+    description:
+      "Odoo ERP module that uses AI to automatically extract and populate invoice data from uploaded documents.",
+    tech: ["Python", "Odoo", "PostgreSQL"],
+    url: null,
+    cover: null,
+    color: "#00D4FF",
+  },
+  {
+    id: 8,
+    title: "istorya",
+    tag: "Personal Project",
+    description:
+      "A local-first AI chatbot powered by open-source LLMs that runs entirely on-device for full privacy. Currently in development.",
+    tech: ["Flutter", "LLMs"],
+    url: null,
+    cover: null,
+    color: "#FF3366",
+  },
+  {
+    id: 9,
+    title: "Tina's Wellness Clinic Web App",
+    tag: "Client Work",
+    description:
+      "Client-facing web application for an aesthetics clinic, featuring appointment booking and management tools.",
+    tech: ["Full-Stack", "Web"],
+    url: null,
+    cover: null,
+    color: "#FFB800",
+  },
+  {
+    id: 10,
+    title: "SAMAHAN SYSDEV Website",
+    tag: "Client Work",
+    description:
+      "Official website for SAMAHAN Systems Development. Led end-to-end UI/UX design and front-end development.",
+    tech: ["Figma", "UI/UX", "Front-End"],
+    url: null,
+    cover: null,
+    color: "#A855F7",
+  },
+  {
+    id: 11,
+    title: "DeMilked Website Redesign",
+    tag: "UI/UX",
+    description:
+      "High-fidelity Figma redesign focused on improved visual hierarchy, cleaner layouts, and intuitive flow.",
+    tech: ["Figma", "Branding"],
+    url: null,
+    cover: null,
+    color: "#C8FF00",
+  },
+  {
+    id: 12,
+    title: "Automatic Invoice Generator",
+    tag: "Automation",
+    description: "Automated invoice creation and email dispatch for tournaments using Google Workspace automations.",
+    tech: ["Apps Script", "Gmail API"],
+    url: null,
+    cover: null,
+    color: "#00D4FF",
+  },
+  {
+    id: 13,
+    title: "Week0 Weekly Schedule Designer",
+    tag: "Personal Project",
+    description:
+      "Transforms calendar data into aesthetic, high-resolution wallpapers and exports layouts that reflow across devices.",
+    tech: ["React", "Tailwind CSS", "HTML5 Canvas"],
+    url: "https://week0-design.vercel.app",
+    cover: "/img/project images/Week0/Screenshot 2025-12-08 220717.png",
+    color: "#FF3366",
+  },
+];
+
+export function ProjectsSection() {
+  const { ref, inView } = useInView(0.1);
+  const [activeFilter, setActiveFilter] = useState("All");
+  const [hoveredId, setHoveredId] = useState<number | null>(null);
+
+  const filteredProjects =
+    activeFilter === "All" ? projects : projects.filter((project) => project.tag === activeFilter);
+
+  return (
+    <section id="projects" className="min-h-screen py-28 px-6" ref={ref}>
+      <div className="max-w-6xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          animate={inView ? { opacity: 1, x: 0 } : {}}
+          className="mb-16"
+        >
+          <div
+            className="inline-block bg-destructive text-destructive-foreground border-3 border-primary px-4 py-2 shadow-[4px_4px_0px_0px_#1a1a1a] mb-4"
+            style={{ fontFamily: "'Space Mono', monospace" }}
+          >
+            <span className="text-sm">05 // PROJECTS</span>
+          </div>
+          <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(2rem, 5vw, 3rem)" }}>
+            Things I've Built
+          </h2>
+        </motion.div>
+
+        <div className="flex flex-wrap gap-2 mb-8" style={{ fontFamily: "'Space Mono', monospace" }}>
+          {filters.map((filter) => (
+            <button
+              key={filter}
+              type="button"
+              onClick={() => setActiveFilter(filter)}
+              className={`px-3 py-2 text-xs border-3 border-primary transition-all cursor-pointer ${
+                activeFilter === filter
+                  ? "bg-secondary shadow-[3px_3px_0px_0px_#1a1a1a]"
+                  : "bg-card hover:bg-muted"
+              }`}
+            >
+              {filter}
+            </button>
+          ))}
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          {filteredProjects.map((p, i) => (
+            <motion.article
+              key={p.id}
+              initial={{ opacity: 0, y: 40 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: i * 0.1, duration: 0.5 }}
+              onMouseEnter={() => setHoveredId(p.id)}
+              onMouseLeave={() => setHoveredId(null)}
+              className="bg-card border-3 border-primary shadow-[6px_6px_0px_0px_#1a1a1a] hover:shadow-[3px_3px_0px_0px_#1a1a1a] hover:translate-x-[3px] hover:translate-y-[3px] transition-all relative overflow-hidden group"
+            >
+              {/* Color accent bar */}
+              <div className="h-2" style={{ backgroundColor: p.color }} />
+
+              <div className="p-6">
+                <div className="flex items-start justify-between mb-3">
+                  <div>
+                    <span
+                      className="text-xs tracking-widest text-muted-foreground"
+                      style={{ fontFamily: "'Space Mono', monospace" }}
+                    >
+                      {p.tag}
+                    </span>
+                    <h3
+                      className="mt-1"
+                      style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.5rem" }}
+                    >
+                      {p.title}
+                    </h3>
+                  </div>
+                  <div className="flex gap-2">
+                    {p.url ? (
+                      <a
+                        href={p.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="p-2 border-2 border-primary hover:bg-secondary transition-colors"
+                        aria-label={`Open ${p.title}`}
+                      >
+                        {p.url.includes("github.com") ? <Github size={16} /> : <ExternalLink size={16} />}
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+
+                <div className="mb-4 h-40 border-2 border-primary bg-muted overflow-hidden">
+                  {p.cover ? (
+                    <img src={p.cover} alt={`${p.title} preview`} className="h-full w-full object-cover" loading="lazy" />
+                  ) : (
+                    <div className="h-full flex items-center justify-center">
+                      <Code size={40} className="text-muted-foreground" />
+                    </div>
+                  )}
+                </div>
+
+                <p className="text-muted-foreground mb-4 text-sm" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+                  {p.description}
+                </p>
+
+                <div className="flex flex-wrap gap-2">
+                  {p.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="text-xs px-2 py-1 border-2 border-primary bg-muted"
+                      style={{ fontFamily: "'Space Mono', monospace" }}
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Hover arrow */}
+              <AnimatePresence>
+                {hoveredId === p.id && (
+                  <motion.div
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -10 }}
+                    className="absolute bottom-4 right-4"
+                  >
+                    <ChevronRight size={24} style={{ color: p.color }} />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
