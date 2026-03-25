@@ -12,6 +12,7 @@ export default {
         'primary-yellow': '#F7CC47',
         'text-dark': '#161F39',
         'bg-cream': '#FFFCDF',
+        'bg-section': '#EFF3FF',
       },
       fontFamily: {
         'poppins': ['Poppins', 'sans-serif'],

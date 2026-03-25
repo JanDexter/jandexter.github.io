@@ -76,7 +76,7 @@ const TimelineSection = ({ title, data }) => (
 
 const Experience = () => {
   return (
-    <section id="experience" className="bg-bg-cream pt-16 pb-12">
+    <section id="experience" className="bg-white pt-16 pb-12">
       <div className="max-w-[90em] mx-auto px-6 lg:px-20">
         <h2 className="text-2xl font-bold text-text-dark mb-2 font-poppins">
           Professional Experience & Organization Experience

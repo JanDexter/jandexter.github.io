@@ -143,7 +143,7 @@ const capabilityGroups = [
 
 const Skills = () => {
   return (
-    <section id="skills" className="bg-bg-cream pt-16 pb-20">
+    <section id="skills" className="bg-white pt-16 pb-20">
       <div className="max-w-[90em] mx-auto px-6 lg:px-20">
         <h2 className="text-2xl font-bold text-text-dark font-poppins">Skills & Abilities</h2>
         <p className="text-text-dark/70 font-montserrat mt-2">

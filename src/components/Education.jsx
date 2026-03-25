@@ -20,7 +20,7 @@ const educationData = [
 
 const Education = () => {
   return (
-    <section id="education" className="bg-bg-cream pt-16 pb-12">
+    <section id="education" className="bg-bg-section pt-16 pb-12">
       <div className="max-w-[90em] mx-auto px-6 lg:px-20">
         <h2 className="text-2xl font-bold text-text-dark mb-6 font-poppins">Education History</h2>
 

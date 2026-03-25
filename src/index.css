@@ -68,4 +68,37 @@ h1, h2, h3, h4, h5 {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
+/* ── Edge decorators ── */
+.deco {
+  position: fixed;
+  top: 20%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.07;
+}
+
+.deco-left  { left: 0; }
+.deco-right { right: 0; }
+
+.deco-shape { transform-origin: center; }
+
+.deco-shape--a { animation: deco-float-a 18s ease-in-out infinite; }
+.deco-shape--b { animation: deco-float-b 24s ease-in-out infinite; }
+.deco-shape--c { animation: deco-float-c 14s ease-in-out infinite; }
+
+@keyframes deco-float-a {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-22px) rotate(4deg); }
+}
+
+@keyframes deco-float-b {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(18px) rotate(-3deg); }
+}
+
+@keyframes deco-float-c {
+  0%, 100% { transform: translateX(0px); opacity: 1; }
+  50%       { transform: translateX(10px); opacity: 0.5; }
+}
+
 

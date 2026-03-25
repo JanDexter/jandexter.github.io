@@ -1,114 +1,67 @@
-# JD Portfolio - React + Tailwind CSS
+# Jan Dexter Diaz — Portfolio
 
-A modern, responsive portfolio website built with React, Vite, and Tailwind CSS.
+Personal portfolio SPA for Jan Dexter N. Diaz. Built with React, Vite, and Tailwind CSS. Deployed on GitHub Pages with a Vercel fallback for SPA routing.
 
-## Features
-
-- ⚡ Built with Vite for fast development
-- ⚛️ React 18 with modern hooks
-- 🎨 Tailwind CSS for styling
-- 📱 Fully responsive design
-- 🚀 Optimized for Vercel deployment
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+ installed
-- npm or yarn package manager
-
-### Installation
-
-1. Install dependencies:
-```bash
-npm install
-```
-
-2. Run the development server:
-```bash
-npm run dev
-```
-
-3. Open your browser and visit `http://localhost:5173`
-
-### Build for Production
+## Commands
 
 ```bash
-npm run build
+npm run dev       # Start dev server (Vite, localhost:5173)
+npm run build     # Production build to dist/
+npm run preview   # Preview production build locally
 ```
-
-The build output will be in the `dist` folder.
-
-### Preview Production Build
-
-```bash
-npm run preview
-```
-
-## Deployment to Vercel
-
-### Option 1: Using Vercel CLI
-
-1. Install Vercel CLI:
-```bash
-npm install -g vercel
-```
-
-2. Deploy:
-```bash
-vercel
-```
-
-### Option 2: Using Vercel Dashboard
-
-1. Push your code to GitHub
-2. Go to [vercel.com](https://vercel.com)
-3. Import your repository
-4. Vercel will auto-detect Vite and configure everything
-5. Deploy!
-
-### Clean URLs
-
-The `vercel.json` file is already configured to remove `.html` extensions and enable SPA routing. All routes will automatically redirect to `index.html`.
 
 ## Project Structure
 
+```text
+src/
+├── components/
+│   ├── Header.jsx          # Fixed nav with active section tracking + contact modal trigger
+│   ├── ContactModal.jsx    # Web3Forms-powered inquiry modal with draft caching
+│   ├── Hero.jsx            # Landing section with stats and social links
+│   ├── About.jsx           # Instagram-style photo slideshow + bio
+│   ├── Experience.jsx
+│   ├── Insights.jsx        # Speaking engagements
+│   ├── Projects.jsx        # Filterable project grid
+│   ├── Skills.jsx
+│   ├── Education.jsx
+│   └── ScrollToTopButton.jsx
+├── utils/
+│   └── scrollToSection.js  # Anchor-based smooth scroll with 110px header offset
+├── App.jsx
+├── main.jsx
+└── index.css
+public/
+└── img/
+    ├── slideshow/          # About section photos
+    └── project images/     # Project cover images
 ```
-├── src/
-│   ├── components/
-│   │   ├── Header.jsx
-│   │   ├── Hero.jsx
-│   │   ├── About.jsx
-│   │   ├── Experience.jsx
-│   │   ├── Education.jsx
-│   │   ├── Projects.jsx
-│   │   └── Skills.jsx
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css
-├── public/
-│   └── img/
-├── index.html
-├── package.json
-├── vite.config.js
-├── tailwind.config.js
-└── vercel.json
-```
 
-## Customization
+## Architecture
 
-- Update personal information in the component files
-- Modify colors in `tailwind.config.js`
-- Add new sections by creating components in `src/components/`
-- Update images in the `public/img/` folder
+Single-page app — all sections render sequentially in `App.jsx`. Navigation uses anchor-based smooth scrolling (not React Router). The `Header` uses Intersection Observer to highlight the active section.
 
-## Technologies Used
+**Color palette** (defined in `tailwind.config.js`):
 
-- React 18
-- Vite 5
-- Tailwind CSS 3
-- Font Awesome 6
-- Google Fonts (Poppins, Montserrat)
+- `primary-blue` #5883EF — `dark-blue` #221F8C — `primary-yellow` #F7CC47
+- `text-dark` #161F39 — `bg-cream` #FFFCDF
+
+**Fonts:** Poppins (headings) + Montserrat (body) via Google Fonts CDN
+
+**Icons:** Font Awesome 6.5.1 via CDN in `index.html`
+
+## Contact Form
+
+The "Let's Connect" button opens a modal backed by [Web3Forms](https://web3forms.com). Submissions are sent directly to email without redirecting the user. Features:
+
+- Inline success/error feedback
+- Draft auto-saved to `localStorage`, restored on next open
+- Honeypot spam protection
+
+## Deployment
+
+**GitHub Pages** — GitHub Actions (`.github/workflows/node.js.yml`) builds and deploys on push to `main`.
+
+**Vercel** — `vercel.json` rewrites all routes to `index.html` for SPA support.
 
 ## License
 

@@ -39,7 +39,7 @@ const talks = [
 
 const Insights = () => {
   return (
-    <section id="insights" className="bg-bg-cream pt-16 pb-12">
+    <section id="insights" className="bg-bg-section pt-16 pb-12">
       <div className="max-w-[90em] mx-auto px-6 lg:px-20">
         <h2 className="text-2xl font-bold text-text-dark font-poppins">Insights</h2>
         <p className="text-text-dark/70 font-montserrat mt-2 mb-8 max-w-3xl">
