@@ -7,7 +7,7 @@ export function LogoBadge() {
         e.preventDefault();
         document.getElementById("hero")?.scrollIntoView({ behavior: "smooth" });
       }}
-      className="fixed top-4 left-4 z-[80] group"
+      className="fixed top-4 left-4 z-[80] group hidden md:block"
       aria-label="Go to top"
     >
       <div
