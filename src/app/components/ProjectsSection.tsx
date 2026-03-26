@@ -107,8 +107,8 @@ const projects = [
     title: "SAMAHAN SYSDEV Website",
     tag: "Client Work",
     description:
-      "Official website for SAMAHAN Systems Development. Led end-to-end UI/UX design and front-end development.",
-    tech: ["Figma", "UI/UX", "Front-End"],
+      "Official website for SAMAHAN Systems Development. Designed end-to-end UI/UX design.",
+    tech: ["Figma", "UI/UX"],
     url: null,
     cover: null,
     color: "#A855F7",
@@ -164,7 +164,7 @@ export function ProjectsSection() {
           className="mb-16"
         >
           <div
-            className="inline-block bg-destructive text-destructive-foreground border-3 border-primary px-4 py-2 shadow-[4px_4px_0px_0px_#1a1a1a] mb-4"
+            className="inline-block bg-[#FF3366] text-white border-3 border-primary px-4 py-2 shadow-[4px_4px_0px_0px_#1a1a1a] dark:shadow-[4px_4px_0px_0px_#ffffff] mb-4"
             style={{ fontFamily: "'Space Mono', monospace" }}
           >
             <span className="text-sm">05 // PROJECTS</span>

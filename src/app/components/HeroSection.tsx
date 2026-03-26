@@ -1,6 +1,16 @@
 import { useState, useEffect } from "react";
 import { motion } from "motion/react";
-import { Github, Linkedin, Instagram, Facebook, Mail, ArrowDown } from "lucide-react";
+import { Github, Linkedin, Facebook, Mail, ArrowDown } from "lucide-react";
+
+function InstagramIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
 
 const roles = [
   "Freelance Software Engineer",
@@ -31,11 +41,11 @@ export function HeroSection() {
     const current = roles[roleIndex];
     let timeout: ReturnType<typeof setTimeout>;
     if (!isDeleting && displayed.length < current.length) {
-      timeout = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 80);
+      timeout = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 55);
     } else if (!isDeleting && displayed.length === current.length) {
-      timeout = setTimeout(() => setIsDeleting(true), 2000);
+      timeout = setTimeout(() => setIsDeleting(true), 3000);
     } else if (isDeleting && displayed.length > 0) {
-      timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 40);
+      timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 25);
     } else {
       setIsDeleting(false);
       setRoleIndex((i) => (i + 1) % roles.length);
@@ -61,7 +71,7 @@ export function HeroSection() {
               className="mb-3 md:mb-5"
               style={{ fontFamily: "'Space Mono', monospace" }}
             >
-              <div className="inline-block bg-secondary border-3 border-primary px-4 py-2 shadow-[4px_4px_0px_0px_#1a1a1a]">
+              <div className="inline-block bg-secondary border-3 border-primary px-4 py-2 shadow-[4px_4px_0px_0px_#1a1a1a] dark:shadow-[4px_4px_0px_0px_#ffffff]">
                 <span className="text-xs sm:text-sm font-bold tracking-wider">$ who_is_jd</span>
               </div>
             </motion.div>
@@ -93,7 +103,7 @@ export function HeroSection() {
               className="mb-4 md:mb-6 min-h-[2rem] flex items-center"
               style={{ fontFamily: "'Space Mono', monospace" }}
             >
-              <span className="text-base sm:text-xl md:text-2xl text-foreground/70">
+              <span className="text-base sm:text-xl md:text-2xl text-foreground/85">
                 {">"} {displayed}
                 <motion.span
                   animate={{ opacity: [1, 0] }}
@@ -177,7 +187,7 @@ export function HeroSection() {
               {[
                 { icon: Mail, label: "Email", href: "mailto:diazjandexter@gmail.com" },
                 { icon: Facebook, label: "Facebook", href: "https://www.facebook.com/jan.dexter.23/" },
-                { icon: Instagram, label: "Instagram", href: "https://instagram.com/jandexterdiaz" },
+                { icon: InstagramIcon, label: "Instagram", href: "https://instagram.com/jandexterdiaz" },
                 { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/jan-dexter/" },
                 { icon: Github, label: "GitHub", href: "https://github.com/JanDexter" },
               ].map(({ icon: Icon, label, href }) => (

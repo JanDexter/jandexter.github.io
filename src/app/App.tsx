@@ -3,6 +3,7 @@ import { HeroSection } from "./components/HeroSection";
 import { SideNav, MobileNav } from "./components/SideNav";
 import { CustomCursor } from "./components/CustomCursor";
 import { LogoBadge } from "./components/LogoBadge";
+import { ThemeToggle } from "./components/ThemeToggle";
 
 const AboutSection = lazy(() => import("./components/AboutSection").then((m) => ({ default: m.AboutSection })));
 const ExperienceSection = lazy(() => import("./components/ExperienceSection").then((m) => ({ default: m.ExperienceSection })));
@@ -18,6 +19,7 @@ export default function App() {
       <CustomCursor />
       <div className="site-grid-bg" aria-hidden="true"></div>
       <LogoBadge />
+      <ThemeToggle />
       <SideNav />
       <MobileNav />
       <main className="relative z-10">
