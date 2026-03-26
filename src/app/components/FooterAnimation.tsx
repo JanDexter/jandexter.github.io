@@ -671,34 +671,34 @@ export function FooterAnimation() {
     const taxiBottomY = ROAD_Y + ROAD_H - P + taxiBounce;
     drawTaxi(ctx, taxiX, taxiBottomY, f * 0.32, isDark);
 
-    if (f - state.lastSmokeFrame > 10 + Math.random() * 15) {
-      state.lastSmokeFrame = f;
-      const numPuffs = Math.floor(Math.random() * 3) + 1;
-      for (let i = 0; i < numPuffs; i++) {
-        state.smokes.push({
-          x: carX - 3 * P + Math.random() * 4,
-          y: carBottomY - 8 * P + Math.random() * 4,
-          life: 0,
-          maxLife: 35 + Math.random() * 25,
-          vx: -0.7 - Math.random() * 0.5,
-          vy: -0.2 - Math.random() * 0.4,
-          size: P * (1 + Math.random() * 0.5),
-        });
-      }
-    }
+    // if (f - state.lastSmokeFrame > 10 + Math.random() * 15) {
+    //   state.lastSmokeFrame = f;
+    //   const numPuffs = Math.floor(Math.random() * 3) + 1;
+    //   for (let i = 0; i < numPuffs; i++) {
+    //     state.smokes.push({
+    //       x: carX - 3 * P + Math.random() * 4,
+    //       y: carBottomY - 8 * P + Math.random() * 4,
+    //       life: 0,
+    //       maxLife: 35 + Math.random() * 25,
+    //       vx: -0.7 - Math.random() * 0.5,
+    //       vy: -0.2 - Math.random() * 0.4,
+    //       size: P * (1 + Math.random() * 0.5),
+    //     });
+    //   }
+    // }
 
-    state.smokes = state.smokes.filter((s) => s.life < s.maxLife);
-    for (const s of state.smokes) {
-      s.life++;
-      s.x += s.vx;
-      s.y += s.vy;
-      s.vy -= 0.008;
-      s.size += 0.06;
-      const alpha = (1 - s.life / s.maxLife) * 0.5;
-      const gray = isDark ? Math.floor(100 + 30 * (1 - alpha)) : Math.floor(170 + 50 * (1 - alpha));
-      ctx.globalAlpha = alpha;
-      px(ctx, s.x, s.y, Math.round(s.size), `rgb(${gray},${gray},${gray})`);
-    }
+    // state.smokes = state.smokes.filter((s) => s.life < s.maxLife);
+    // for (const s of state.smokes) {
+    //   s.life++;
+    //   s.x += s.vx;
+    //   s.y += s.vy;
+    //   s.vy -= 0.008;
+    //   s.size += 0.06;
+    //   const alpha = (1 - s.life / s.maxLife) * 0.5;
+    //   const gray = isDark ? Math.floor(100 + 30 * (1 - alpha)) : Math.floor(170 + 50 * (1 - alpha));
+    //   ctx.globalAlpha = alpha;
+    //   px(ctx, s.x, s.y, Math.round(s.size), `rgb(${gray},${gray},${gray})`);
+    // }
     ctx.globalAlpha = 1;
 
     const runPhase1 = (f * 0.04) % 1;
