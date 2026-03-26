@@ -15,14 +15,14 @@ const ContactSection = lazy(() => import("./components/ContactSection").then((m)
 
 export default function App() {
   return (
-    <div className="relative scroll-smooth">
+    <div className="relative scroll-smooth overflow-x-hidden">
       <CustomCursor />
       <div className="site-grid-bg" aria-hidden="true"></div>
       <LogoBadge />
       <ThemeToggle />
       <SideNav />
       <MobileNav />
-      <main className="relative z-10 lg:pl-36">
+      <main className="relative z-10 lg:px-36">
         <HeroSection />
         <Suspense fallback={null}>
           <AboutSection />

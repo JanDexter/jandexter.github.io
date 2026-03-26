@@ -68,6 +68,25 @@ h1, h2, h3, h4, h5 {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
+/* ── Star field (dark mode only) ── */
+.star-field {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 50;
+  pointer-events: none;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.dark .star-field {
+  opacity: 1;
+}
+
+
 /* ── Edge decorators ── */
 .deco {
   position: fixed;

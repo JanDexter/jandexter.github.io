@@ -5,7 +5,9 @@
       "Bash(npm install:*)",
       "Read(//c/Users/Jade/Documents/Jade''''s Stuff/**)",
       "Bash(find \"/c/Users/Jade/Documents/Jade''''s Stuff/jandexter.github.io-1/src\" -type f \\\\\\(-name *.jsx -o -name *.tsx -o -name *.js -o -name *.ts \\\\\\))",
-      "Read(//c/Users/Jade/Documents/Jade''s Stuff/**)"
+      "Read(//c/Users/Jade/Documents/Jade''s Stuff/**)",
+      "Bash(npm run:*)",
+      "Bash(grep -r overflow-x.*hidden \"c:\\\\Users\\\\Jade\\\\Documents\\\\Jade''''s Stuff\\\\jandexter.github.io-1\\\\src\" --include=*.css --include=*.tsx --include=*.ts --include=*.jsx --include=*.js)"
     ]
   }
 }

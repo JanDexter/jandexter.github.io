@@ -119,7 +119,7 @@ export function MobileNav() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.18 }}
-            className="bg-card border-3 border-primary shadow-[6px_6px_0px_0px_#1a1a1a] overflow-hidden"
+            className="bg-card border-3 border-primary shadow-[6px_6px_0px_0px_var(--primary)] overflow-hidden"
           >
             {sections.map((s) => (
               <a
@@ -131,8 +131,7 @@ export function MobileNav() {
                 }`}
               >
                 <div
-                  className="w-2 h-2 border-2 border-primary flex-shrink-0"
-                  style={{ backgroundColor: active === s.id ? "#1a1a1a" : "transparent" }}
+                  className={`w-2 h-2 border-2 border-primary flex-shrink-0 ${active === s.id ? "bg-primary" : ""}`}
                 />
                 <span className="text-xs tracking-widest">{s.label}</span>
               </a>
@@ -145,7 +144,7 @@ export function MobileNav() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-2 bg-primary text-primary-foreground border-3 border-primary px-3 py-2 shadow-[4px_4px_0px_0px_#C8FF00] active:shadow-[2px_2px_0px_0px_#C8FF00] active:translate-x-[2px] active:translate-y-[2px] transition-all"
+        className="flex items-center gap-2 bg-primary text-primary-foreground border-3 border-primary px-3 py-2 shadow-[4px_4px_0px_0px_var(--secondary)] active:shadow-[2px_2px_0px_0px_var(--secondary)] active:translate-x-[2px] active:translate-y-[2px] transition-all"
         aria-label="Toggle navigation"
       >
         {/* Progress dots */}
@@ -157,7 +156,8 @@ export function MobileNav() {
               style={{
                 width: i === activeIndex ? 10 : 4,
                 height: 4,
-                backgroundColor: i === activeIndex ? "#C8FF00" : "rgba(245,240,232,0.4)",
+                backgroundColor: i === activeIndex ? "var(--secondary)" : "var(--primary-foreground)",
+                opacity: i === activeIndex ? 1 : 0.4,
               }}
             />
           ))}

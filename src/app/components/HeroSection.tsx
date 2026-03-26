@@ -182,7 +182,8 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.84 }}
-              className="grid grid-cols-3 sm:grid-cols-5 gap-2 mb-5 md:mb-7"
+              className="flex gap-2 mb-5 md:mb-7"
+              style={{ fontFamily: "'Space Mono', monospace" }}
             >
               {[
                 { icon: Mail, label: "Email", href: "mailto:diazjandexter@gmail.com" },
@@ -197,12 +198,10 @@ export function HeroSection() {
                   onClick={navigate ? (e: React.MouseEvent) => { e.preventDefault(); window.open(href, "_blank", "noreferrer"); } : undefined}
                   target={!navigate && href.startsWith("http") ? "_blank" : undefined}
                   rel={!navigate && href.startsWith("http") ? "noreferrer" : undefined}
-                  className="flex items-center justify-center gap-2 bg-card border-3 border-primary px-3 py-2 shadow-[4px_4px_0px_0px_#1a1a1a] hover:shadow-[2px_2px_0px_0px_#1a1a1a] hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-secondary transition-all cursor-pointer"
-                  style={{ fontFamily: "'Space Mono', monospace" }}
+                  className="w-10 h-10 flex items-center justify-center bg-card border-3 border-primary shadow-[4px_4px_0px_0px_#1a1a1a] hover:shadow-[2px_2px_0px_0px_#1a1a1a] hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-secondary transition-all flex-shrink-0 cursor-pointer"
                   aria-label={label}
                 >
-                  <Icon size={16} />
-                  <span className="text-xs sm:text-sm">{label}</span>
+                  <Icon size={18} />
                 </a>
               ))}
             </motion.div>

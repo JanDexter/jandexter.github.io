@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { useInView } from "./useInView";
 import { Mail, Send, MapPin, Calendar, Github, Linkedin, Facebook } from "lucide-react";
+import { FooterAnimation } from "./FooterAnimation";
 
 function InstagramIcon({ size = 18 }: { size?: number }) {
   return (
@@ -16,12 +17,12 @@ export function ContactSection() {
   const { ref, inView } = useInView(0.2);
 
   return (
-    <section id="contact" className="min-h-screen py-28 px-6" ref={ref}>
+    <section id="contact" className="min-h-screen py-20 px-6" ref={ref}>
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           animate={inView ? { opacity: 1, x: 0 } : {}}
-          className="mb-16"
+          className="mb-10"
         >
           <div
             className="inline-block bg-[#A855F7] text-white border-3 border-primary px-4 py-2 shadow-[4px_4px_0px_0px_#1a1a1a] dark:shadow-[4px_4px_0px_0px_#ffffff] mb-4"
@@ -39,7 +40,7 @@ export function ContactSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.2 }}
-            className="space-y-6"
+            className="flex flex-col gap-6"
           >
             <p className="text-lg text-muted-foreground" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
               Whether you want to collaborate on a project, invite me to speak at your event,
@@ -65,7 +66,8 @@ export function ContactSection() {
               ))}
             </div>
 
-            <p className="text-xs uppercase tracking-[0.15em] text-muted-foreground" style={{ fontFamily: "'Space Mono', monospace" }}>Socials</p>
+            <div className="mt-auto">
+            <p className="text-xs uppercase tracking-[0.15em] text-muted-foreground mb-2" style={{ fontFamily: "'Space Mono', monospace" }}>Socials</p>
             <div className="flex gap-2" style={{ fontFamily: "'Space Mono', monospace" }}>
               {[
                 { icon: Mail, label: "Email", href: "mailto:diazjandexter@gmail.com" },
@@ -87,6 +89,7 @@ export function ContactSection() {
                 </a>
               ))}
             </div>
+            </div>
           </motion.div>
 
           <motion.form
@@ -104,7 +107,7 @@ export function ContactSection() {
               <input
                 id="name"
                 type="text"
-                className="w-full border-3 border-primary bg-card px-4 py-3 shadow-[3px_3px_0px_0px_#1a1a1a] focus:shadow-[1px_1px_0px_0px_#1a1a1a] focus:translate-x-[2px] focus:translate-y-[2px] transition-all outline-none"
+                className="w-full border-3 border-primary bg-card px-4 py-2 shadow-[3px_3px_0px_0px_#1a1a1a] focus:shadow-[1px_1px_0px_0px_#1a1a1a] focus:translate-x-[2px] focus:translate-y-[2px] transition-all outline-none"
                 placeholder="Your name"
                 defaultValue=""
               />
@@ -116,7 +119,7 @@ export function ContactSection() {
               <input
                 id="email"
                 type="email"
-                className="w-full border-3 border-primary bg-card px-4 py-3 shadow-[3px_3px_0px_0px_#1a1a1a] focus:shadow-[1px_1px_0px_0px_#1a1a1a] focus:translate-x-[2px] focus:translate-y-[2px] transition-all outline-none"
+                className="w-full border-3 border-primary bg-card px-4 py-2 shadow-[3px_3px_0px_0px_#1a1a1a] focus:shadow-[1px_1px_0px_0px_#1a1a1a] focus:translate-x-[2px] focus:translate-y-[2px] transition-all outline-none"
                 placeholder="you@example.com"
                 defaultValue=""
               />
@@ -127,14 +130,14 @@ export function ContactSection() {
               </label>
               <textarea
                 id="message"
-                rows={4}
-                className="w-full border-3 border-primary bg-card px-4 py-3 shadow-[3px_3px_0px_0px_#1a1a1a] focus:shadow-[1px_1px_0px_0px_#1a1a1a] focus:translate-x-[2px] focus:translate-y-[2px] transition-all outline-none resize-none"
+                rows={3}
+                className="w-full border-3 border-primary bg-card px-4 py-2 shadow-[3px_3px_0px_0px_#1a1a1a] focus:shadow-[1px_1px_0px_0px_#1a1a1a] focus:translate-x-[2px] focus:translate-y-[2px] transition-all outline-none resize-none"
                 placeholder="Tell me what you are building and how I can help."
               />
             </div>
             <motion.button
               type="submit"
-              className="w-full bg-primary text-primary-foreground border-3 border-primary px-6 py-3 shadow-[4px_4px_0px_0px_#C8FF00] hover:shadow-[2px_2px_0px_0px_#C8FF00] hover:translate-x-[2px] hover:translate-y-[2px] transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full bg-primary text-primary-foreground border-3 border-primary px-6 py-2 shadow-[4px_4px_0px_0px_#C8FF00] hover:shadow-[2px_2px_0px_0px_#C8FF00] hover:translate-x-[2px] hover:translate-y-[2px] transition-all flex items-center justify-center gap-2 cursor-pointer"
               whileTap={{ scale: 0.98 }}
             >
               <Send size={18} />
@@ -143,22 +146,31 @@ export function ContactSection() {
           </motion.form>
         </div>
 
-        {/* Footer */}
-        <motion.footer
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ delay: 0.8 }}
-          className="mt-24 pt-8 border-t-3 border-primary text-center"
-          style={{ fontFamily: "'Space Mono', monospace" }}
-        >
-          <p className="text-sm text-muted-foreground">
-            &copy; 2026 Jan Dexter Diaz.
-          </p>
-          <p className="text-xs text-muted-foreground mt-2">
-            Designed and made with React + Tailwind. <br></br>Built with sugar, spice and some not so nice tea.
-          </p>
-        </motion.footer>
       </div>
+
+      {/* Full-width animation — breaks out to viewport edges */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={inView ? { opacity: 1 } : {}}
+        transition={{ delay: 0.8 }}
+        className="relative mt-4 opacity-70"
+        style={{ left: "50%", right: "50%", marginLeft: "-50vw", marginRight: "-50vw", width: "100vw" }}
+      >
+        <FooterAnimation />
+      </motion.div>
+      <p
+        className="text-center text-xs text-muted-foreground mt-1"
+        style={{ fontFamily: "'Space Mono', monospace" }}
+      >
+        Let's waste time chasing cars.
+      </p>
+
+      {/* Copyright */}
+      <footer className="mt-2 pb-2 text-center" style={{ fontFamily: "'Space Mono', monospace" }}>
+        <p className="text-xs text-muted-foreground">
+          &copy; 2026 Jan Dexter Diaz.
+        </p>
+      </footer>
     </section>
   );
 }
