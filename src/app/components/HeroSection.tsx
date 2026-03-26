@@ -187,7 +187,7 @@ export function HeroSection() {
               {[
                 { icon: Mail, label: "Email", href: "mailto:diazjandexter@gmail.com" },
                 { icon: Facebook, label: "Facebook", href: "https://www.facebook.com/jan.dexter.23/" },
-                { icon: InstagramIcon, label: "IG", href: "https://instagram.com/jandexterdiaz", navigate: true },
+                { icon: InstagramIcon, label: "Instagram", href: "https://instagram.com/jandexterdiaz", navigate: true },
                 { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/jan-dexter/" },
                 { icon: Github, label: "GitHub", href: "https://github.com/JanDexter" },
               ].map(({ icon: Icon, label, href, navigate }) => (
