@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from "react";
+import { useTheme } from "next-themes";
 
 const TRAIL_LENGTH = 12;
 const COLORS = ["#C8FF00", "#00D4FF"];
@@ -14,6 +15,7 @@ const TAIL_Y = 11;
 export function CustomCursor() {
   const [supported, setSupported] = useState(false);
   const [visible, setVisible] = useState(false);
+  const { resolvedTheme } = useTheme();
 
   const cursorRef = useRef<HTMLDivElement>(null);
   const trailRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -23,6 +25,10 @@ export function CustomCursor() {
   );
   const raf = useRef(0);
   const styleRef = useRef<HTMLStyleElement | null>(null);
+
+  // Determine cursor color based on theme (white in dark mode)
+  const isDarkMode = resolvedTheme === "dark";
+  const cursorColor = isDarkMode ? "#FFFFFF" : "#1a1a1a";
 
   const setTrailRef = useCallback(
     (i: number) => (el: HTMLDivElement | null) => {
@@ -120,14 +126,14 @@ export function CustomCursor() {
         />
       ))}
 
-      {/* Arrow cursor — always dark, tip at (0,0) */}
+      {/* Arrow cursor — white in dark mode, dark in light mode */}
       <div
         ref={cursorRef}
         className="fixed top-0 left-0 will-change-transform"
         style={{
           width: 14,
           height: 18,
-          backgroundColor: "#1a1a1a",
+          backgroundColor: cursorColor,
           clipPath: ARROW_CLIP,
         }}
       />

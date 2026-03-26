@@ -155,7 +155,7 @@ export function HeroSection() {
             >
               Freelance software engineer, cloud enthusiast, and digital artist crafting performant
               products enriched with visual storytelling. Currently based in Davao City, collaborating
-              with startups, student organizations, and NGOs.
+              with startups, communities, and NGOs.
             </motion.p>
 
             {/* Stats */}
