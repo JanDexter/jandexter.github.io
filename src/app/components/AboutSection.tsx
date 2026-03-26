@@ -10,12 +10,13 @@ const focusAreas = [
 ];
 
 const aboutSlides = [
-  { image: "/img/slideshow/IMG_1929.jpg", imageAlt: "Slide 1" },
+  { image: "/img/slideshow/_1.png", imageAlt: "Slide 1" },
   { image: "/img/slideshow/IMG_1943.jpg", imageAlt: "Slide 2" },
   { image: "/img/slideshow/IMG_9018.JPG", imageAlt: "Slide 3" },
-  { image: "/img/slideshow/_DSC6081.JPG", imageAlt: "Slide 4" },
-  { image: "/img/slideshow/_DSC6623.JPG", imageAlt: "Slide 5" },
-  { image: "/img/slideshow/_MG_2560.jpg", imageAlt: "Slide 6" },
+  { image: "/img/slideshow/IMG_1929.jpg", imageAlt: "Slide 4" },
+  { image: "/img/slideshow/_DSC6081.JPG", imageAlt: "Slide 5" },
+  { image: "/img/slideshow/_DSC6623.JPG", imageAlt: "Slide 6" },
+  { image: "/img/slideshow/_MG_2560.jpg", imageAlt: "Slide 7" },
 ];
 
 const techStack = [
@@ -33,7 +34,7 @@ export function AboutSection() {
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % aboutSlides.length);
-    }, 5000);
+    }, 7000);
 
     return () => clearInterval(timer);
   }, []);
@@ -48,7 +49,7 @@ export function AboutSection() {
           className="mb-10 md:mb-16"
         >
           <div
-            className="inline-block bg-accent border-3 border-primary px-4 py-2 shadow-[4px_4px_0px_0px_#1a1a1a] mb-4"
+            className="inline-block bg-[#00D4FF] text-[#1a1a1a] border-3 border-primary px-4 py-2 shadow-[4px_4px_0px_0px_#1a1a1a] dark:shadow-[4px_4px_0px_0px_#ffffff] mb-4"
             style={{ fontFamily: "'Space Mono', monospace" }}
           >
             <span className="text-sm">02 // ABOUT</span>

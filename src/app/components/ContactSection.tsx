@@ -1,6 +1,16 @@
 import { motion } from "motion/react";
 import { useInView } from "./useInView";
-import { Mail, Send, MapPin, Calendar, Github, Linkedin, Instagram, Facebook } from "lucide-react";
+import { Mail, Send, MapPin, Calendar, Github, Linkedin, Facebook } from "lucide-react";
+
+function InstagramIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
 
 export function ContactSection() {
   const { ref, inView } = useInView(0.2);
@@ -14,7 +24,7 @@ export function ContactSection() {
           className="mb-16"
         >
           <div
-            className="inline-block bg-[#A855F7] text-white border-3 border-primary px-4 py-2 shadow-[4px_4px_0px_0px_#1a1a1a] mb-4"
+            className="inline-block bg-[#A855F7] text-white border-3 border-primary px-4 py-2 shadow-[4px_4px_0px_0px_#1a1a1a] dark:shadow-[4px_4px_0px_0px_#ffffff] mb-4"
             style={{ fontFamily: "'Space Mono', monospace" }}
           >
             <span className="text-sm">08 // CONTACT</span>
@@ -60,17 +70,18 @@ export function ContactSection() {
               {[
                 { icon: Mail, label: "Email", href: "mailto:diazjandexter@gmail.com" },
                 { icon: Facebook, label: "Facebook", href: "https://www.facebook.com/jan.dexter.23/" },
-                { icon: Instagram, label: "Instagram", href: "https://instagram.com/jandexterdiaz" },
+                { icon: InstagramIcon, label: "IG", href: "https://instagram.com/jandexterdiaz", navigate: true },
                 { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/jan-dexter/" },
                 { icon: Github, label: "GitHub", href: "https://github.com/JanDexter" },
-              ].map(({ icon: Icon, label, href }) => (
+              ].map(({ icon: Icon, label, href, navigate }) => (
                 <a
                   key={label}
-                  href={href}
-                  target={href.startsWith("http") ? "_blank" : undefined}
-                  rel={href.startsWith("http") ? "noreferrer" : undefined}
+                  href={navigate ? undefined : href}
+                  onClick={navigate ? (e: React.MouseEvent) => { e.preventDefault(); window.open(href, "_blank", "noreferrer"); } : undefined}
+                  target={!navigate && href.startsWith("http") ? "_blank" : undefined}
+                  rel={!navigate && href.startsWith("http") ? "noreferrer" : undefined}
                   aria-label={label}
-                  className="w-10 h-10 flex items-center justify-center bg-card border-3 border-primary shadow-[4px_4px_0px_0px_#1a1a1a] hover:shadow-[2px_2px_0px_0px_#1a1a1a] hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-secondary transition-all flex-shrink-0"
+                  className="w-10 h-10 flex items-center justify-center bg-card border-3 border-primary shadow-[4px_4px_0px_0px_#1a1a1a] hover:shadow-[2px_2px_0px_0px_#1a1a1a] hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-secondary transition-all flex-shrink-0 cursor-pointer"
                 >
                   <Icon size={18} />
                 </a>
