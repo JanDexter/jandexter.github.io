@@ -187,16 +187,17 @@ export function HeroSection() {
               {[
                 { icon: Mail, label: "Email", href: "mailto:diazjandexter@gmail.com" },
                 { icon: Facebook, label: "Facebook", href: "https://www.facebook.com/jan.dexter.23/" },
-                { icon: InstagramIcon, label: "Instagram", href: "https://instagram.com/jandexterdiaz" },
+                { icon: InstagramIcon, label: "IG", href: "https://instagram.com/jandexterdiaz", navigate: true },
                 { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/jan-dexter/" },
                 { icon: Github, label: "GitHub", href: "https://github.com/JanDexter" },
-              ].map(({ icon: Icon, label, href }) => (
+              ].map(({ icon: Icon, label, href, navigate }) => (
                 <a
                   key={label}
-                  href={href}
-                  target={href.startsWith("http") ? "_blank" : undefined}
-                  rel={href.startsWith("http") ? "noreferrer" : undefined}
-                  className="flex items-center justify-center gap-2 bg-card border-3 border-primary px-3 py-2 shadow-[4px_4px_0px_0px_#1a1a1a] hover:shadow-[2px_2px_0px_0px_#1a1a1a] hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-secondary transition-all"
+                  href={navigate ? undefined : href}
+                  onClick={navigate ? (e: React.MouseEvent) => { e.preventDefault(); window.open(href, "_blank", "noreferrer"); } : undefined}
+                  target={!navigate && href.startsWith("http") ? "_blank" : undefined}
+                  rel={!navigate && href.startsWith("http") ? "noreferrer" : undefined}
+                  className="flex items-center justify-center gap-2 bg-card border-3 border-primary px-3 py-2 shadow-[4px_4px_0px_0px_#1a1a1a] hover:shadow-[2px_2px_0px_0px_#1a1a1a] hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-secondary transition-all cursor-pointer"
                   style={{ fontFamily: "'Space Mono', monospace" }}
                   aria-label={label}
                 >
