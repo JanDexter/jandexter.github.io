@@ -66,7 +66,7 @@ export function SideNav() {
 
   return (
     <nav
-      className="fixed left-3 top-1/2 -translate-y-1/2 z-[80] pointer-events-auto hidden md:flex flex-col gap-4"
+      className="fixed left-3 top-1/2 -translate-y-1/2 z-[80] pointer-events-auto hidden lg:flex flex-col gap-4"
       aria-label="Section navigation"
       style={{ fontFamily: "'Space Mono', monospace" }}
     >
@@ -109,7 +109,7 @@ export function MobileNav() {
 
   return (
     <div
-      className="fixed bottom-5 right-4 z-[80] md:hidden flex flex-col items-end gap-2"
+      className="fixed bottom-5 right-4 z-[80] lg:hidden flex flex-col items-end gap-2"
       style={{ fontFamily: "'Space Mono', monospace" }}
     >
       <AnimatePresence>

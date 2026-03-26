@@ -22,7 +22,7 @@ export default function App() {
       <ThemeToggle />
       <SideNav />
       <MobileNav />
-      <main className="relative z-10">
+      <main className="relative z-10 lg:pl-36">
         <HeroSection />
         <Suspense fallback={null}>
           <AboutSection />
