@@ -1,7 +1,10 @@
-import { motion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
+import { useState } from "react";
 import { useInView } from "./useInView";
-import { Mail, Send, MapPin, Calendar, Github, Linkedin, Facebook } from "lucide-react";
+import { Mail, Send, MapPin, Calendar, Github, Linkedin, Facebook, CheckCircle, AlertCircle, Loader } from "lucide-react";
 import { FooterAnimation } from "./FooterAnimation";
+
+const WEB3FORMS_KEY = "c93a347d-68e6-4df6-b5ad-60226427ec08";
 
 function InstagramIcon({ size = 18 }: { size?: number }) {
   return (
@@ -13,8 +16,46 @@ function InstagramIcon({ size = 18 }: { size?: number }) {
   );
 }
 
+type FormState = "idle" | "loading" | "success" | "error";
+
 export function ContactSection() {
   const { ref, inView } = useInView(0.2);
+  const [fields, setFields] = useState({ name: "", email: "", message: "" });
+  const [formState, setFormState] = useState<FormState>("idle");
+  const [errorMsg, setErrorMsg] = useState("");
+
+  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+    setFields((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  }
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!fields.name.trim() || !fields.email.trim() || !fields.message.trim()) {
+      setErrorMsg("Please fill in all fields.");
+      setFormState("error");
+      return;
+    }
+    setFormState("loading");
+    setErrorMsg("");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ access_key: WEB3FORMS_KEY, name: fields.name, email: fields.email, message: fields.message }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setFormState("success");
+        setFields({ name: "", email: "", message: "" });
+      } else {
+        setErrorMsg(data?.message ?? "Something went wrong. Please try again.");
+        setFormState("error");
+      }
+    } catch {
+      setErrorMsg("Network error. Please check your connection and try again.");
+      setFormState("error");
+    }
+  }
 
   return (
     <section id="contact" className="min-h-screen py-20 px-6" ref={ref}>
@@ -92,58 +133,123 @@ export function ContactSection() {
             </div>
           </motion.div>
 
-          <motion.form
+          <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.4 }}
-            className="space-y-4"
-            onSubmit={(e) => e.preventDefault()}
             style={{ fontFamily: "'Space Mono', monospace" }}
           >
-            <div>
-              <label htmlFor="name" className="text-sm mb-1 block">
-                Name
-              </label>
-              <input
-                id="name"
-                type="text"
-                className="w-full border-3 border-primary bg-card px-4 py-2 shadow-[3px_3px_0px_0px_#1a1a1a] focus:shadow-[1px_1px_0px_0px_#1a1a1a] focus:translate-x-[2px] focus:translate-y-[2px] transition-all outline-none"
-                placeholder="Your name"
-                defaultValue=""
-              />
-            </div>
-            <div>
-              <label htmlFor="email" className="text-sm mb-1 block">
-                Email
-              </label>
-              <input
-                id="email"
-                type="email"
-                className="w-full border-3 border-primary bg-card px-4 py-2 shadow-[3px_3px_0px_0px_#1a1a1a] focus:shadow-[1px_1px_0px_0px_#1a1a1a] focus:translate-x-[2px] focus:translate-y-[2px] transition-all outline-none"
-                placeholder="you@example.com"
-                defaultValue=""
-              />
-            </div>
-            <div>
-              <label htmlFor="message" className="text-sm mb-1 block">
-                Message
-              </label>
-              <textarea
-                id="message"
-                rows={3}
-                className="w-full border-3 border-primary bg-card px-4 py-2 shadow-[3px_3px_0px_0px_#1a1a1a] focus:shadow-[1px_1px_0px_0px_#1a1a1a] focus:translate-x-[2px] focus:translate-y-[2px] transition-all outline-none resize-none"
-                placeholder="Tell me what you are building and how I can help."
-              />
-            </div>
-            <motion.button
-              type="submit"
-              className="w-full bg-primary text-primary-foreground border-3 border-primary px-6 py-2 shadow-[4px_4px_0px_0px_#C8FF00] hover:shadow-[2px_2px_0px_0px_#C8FF00] hover:translate-x-[2px] hover:translate-y-[2px] transition-all flex items-center justify-center gap-2 cursor-pointer"
-              whileTap={{ scale: 0.98 }}
-            >
-              <Send size={18} />
-              Send Message
-            </motion.button>
-          </motion.form>
+            <AnimatePresence mode="wait">
+              {formState === "success" ? (
+                <motion.div
+                  key="success"
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  className="flex flex-col items-center justify-center gap-4 border-3 border-primary bg-card p-10 shadow-[4px_4px_0px_0px_#C8FF00] text-center"
+                >
+                  <CheckCircle size={40} className="text-[#C8FF00] stroke-[2.5]" />
+                  <p className="text-base font-semibold">Message sent!</p>
+                  <p className="text-sm text-muted-foreground">I'll get back to you as soon as I can.</p>
+                  <button
+                    onClick={() => setFormState("idle")}
+                    className="mt-2 text-xs underline underline-offset-4 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                  >
+                    Send another message
+                  </button>
+                </motion.div>
+              ) : (
+                <motion.form
+                  key="form"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="space-y-4"
+                  onSubmit={handleSubmit}
+                  noValidate
+                >
+                  <div>
+                    <label htmlFor="name" className="text-sm mb-1 block">
+                      Name
+                    </label>
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      value={fields.name}
+                      onChange={handleChange}
+                      className="w-full border-3 border-primary bg-card px-4 py-2 shadow-[3px_3px_0px_0px_#1a1a1a] focus:shadow-[1px_1px_0px_0px_#1a1a1a] focus:translate-x-[2px] focus:translate-y-[2px] transition-all outline-none"
+                      placeholder="Your name"
+                      disabled={formState === "loading"}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="email" className="text-sm mb-1 block">
+                      Email
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      value={fields.email}
+                      onChange={handleChange}
+                      className="w-full border-3 border-primary bg-card px-4 py-2 shadow-[3px_3px_0px_0px_#1a1a1a] focus:shadow-[1px_1px_0px_0px_#1a1a1a] focus:translate-x-[2px] focus:translate-y-[2px] transition-all outline-none"
+                      placeholder="you@example.com"
+                      disabled={formState === "loading"}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="message" className="text-sm mb-1 block">
+                      Message
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows={3}
+                      value={fields.message}
+                      onChange={handleChange}
+                      className="w-full border-3 border-primary bg-card px-4 py-2 shadow-[3px_3px_0px_0px_#1a1a1a] focus:shadow-[1px_1px_0px_0px_#1a1a1a] focus:translate-x-[2px] focus:translate-y-[2px] transition-all outline-none resize-none"
+                      placeholder="Tell me what you are building and how I can help."
+                      disabled={formState === "loading"}
+                    />
+                  </div>
+
+                  <AnimatePresence>
+                    {formState === "error" && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        className="flex items-center gap-2 border-3 border-red-500 bg-red-50 dark:bg-red-950/30 px-3 py-2 text-red-600 dark:text-red-400 text-xs"
+                      >
+                        <AlertCircle size={14} className="flex-shrink-0" />
+                        {errorMsg}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  <motion.button
+                    type="submit"
+                    disabled={formState === "loading"}
+                    className="w-full bg-primary text-primary-foreground border-3 border-primary px-6 py-2 shadow-[4px_4px_0px_0px_#C8FF00] hover:shadow-[2px_2px_0px_0px_#C8FF00] hover:translate-x-[2px] hover:translate-y-[2px] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    {formState === "loading" ? (
+                      <>
+                        <Loader size={18} className="animate-spin" />
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        <Send size={18} />
+                        Send Message
+                      </>
+                    )}
+                  </motion.button>
+                </motion.form>
+              )}
+            </AnimatePresence>
+          </motion.div>
         </div>
 
       </div>
