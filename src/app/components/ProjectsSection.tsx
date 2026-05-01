@@ -195,7 +195,7 @@ const projects = [
     tag: "Client Work",
     description: "LMS for the Quantum Computing Society of the Philippines Lecture Series.",
     tech: ["LMS", "Education", "Web"],
-    url: null,
+    url: "https://learn.qcsp.ph",
     cover: "/img/project images/QCSP LMS/Screenshot (9318).png",
     color: "#A855F7",
   },
