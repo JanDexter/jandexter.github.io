@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useInView } from "./useInView";
 import { ExternalLink, Github, ChevronRight, Code } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./ui/dialog";
 
 const filters = ["All", "Client Work", "Open Source", "Automation", "UI/UX", "Personal Project"];
 
@@ -64,9 +65,9 @@ const projects = [
     tag: "Client Work",
     description:
       "All-in-one university events platform with attendance tracking, event registration, and an integrated attendance system deployed on the university's own server infrastructure.",
-    tech: ["Full-Stack", "Server"],
+    tech: ["Flutter", "Multiplatform", "Full-Stack", "Server"],
     url: null,
-    cover: null,
+    cover: "/img/project images/UniVents/Screenshot (9094).png",
     color: "#C8FF00",
   },
   {
@@ -109,8 +110,8 @@ const projects = [
     description:
       "Official website for SAMAHAN Systems Development. Designed end-to-end UI/UX design.",
     tech: ["Figma", "UI/UX"],
-    url: null,
-    cover: null,
+    url: "https://samahan.addu.edu.ph/sysdev",
+    cover: "/img/project images/sysdev/Screenshot (9317).png",
     color: "#A855F7",
   },
   {
@@ -121,7 +122,7 @@ const projects = [
       "High-fidelity Figma redesign focused on improved visual hierarchy, cleaner layouts, and intuitive flow.",
     tech: ["Figma", "Branding"],
     url: null,
-    cover: null,
+    cover: "/img/project images/demilked/Desktop - 1.png",
     color: "#C8FF00",
   },
   {
@@ -145,12 +146,34 @@ const projects = [
     cover: "/img/project images/Week0/Screenshot 2025-12-08 220717.png",
     color: "#FF3366",
   },
+  {
+    id: 14,
+    title: "Mapping Academic Dishonesty",
+    tag: "Personal Project",
+    description:
+      "Interactive Streamlit data analytics project for exploring and visualizing academic dishonesty patterns and related data.",
+    tech: ["Streamlit", "Python", "Data Visualization"],
+    url: "https://mappingacademicdishonesty.streamlit.app",
+    cover: "/img/project images/Mapping/Screenshot (9314).png",
+    color: "#00D4FF",
+  },
+  {
+    id: 15,
+    title: "Papyr",
+    tag: "Personal Project",
+    description: "Papyr is a native desktop application for researchers and academic writers.",
+    tech: ["In Progress", "Personal Project"],
+    url: null,
+    cover: "/img/project images/Papyr/Screenshot (9298).png",
+    color: "#A855F7",
+  },
 ];
 
 export function ProjectsSection() {
   const { ref, inView } = useInView(0.1);
   const [activeFilter, setActiveFilter] = useState("All");
   const [hoveredId, setHoveredId] = useState<number | null>(null);
+  const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null);
 
   const filteredProjects =
     activeFilter === "All" ? projects : projects.filter((project) => project.tag === activeFilter);
@@ -238,7 +261,19 @@ export function ProjectsSection() {
 
                 <div className="mb-4 h-40 border-2 border-primary bg-muted overflow-hidden">
                   {p.cover ? (
-                    <img src={p.cover} alt={`${p.title} preview`} className="h-full w-full object-cover" loading="lazy" />
+                    <button
+                      type="button"
+                      className="block h-full w-full cursor-zoom-in"
+                      onClick={() => setSelectedProject(p)}
+                      aria-label={`Preview ${p.title}`}
+                    >
+                      <img
+                        src={p.cover}
+                        alt={`${p.title} preview`}
+                        className="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+                        loading="lazy"
+                      />
+                    </button>
                   ) : (
                     <div className="h-full flex items-center justify-center">
                       <Code size={40} className="text-muted-foreground" />
@@ -280,6 +315,30 @@ export function ProjectsSection() {
           ))}
         </div>
       </div>
+
+      <Dialog open={Boolean(selectedProject)} onOpenChange={(open) => !open && setSelectedProject(null)}>
+        <DialogContent className="w-[95vw] max-w-6xl sm:max-w-6xl border-3 border-primary bg-card p-4 shadow-[8px_8px_0px_0px_#1a1a1a]">
+          {selectedProject ? (
+            <div className="space-y-4">
+              <DialogHeader className="text-left">
+                <DialogTitle style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{selectedProject.title}</DialogTitle>
+                <DialogDescription style={{ fontFamily: "'Space Mono', monospace" }}>
+                  {selectedProject.tag}
+                </DialogDescription>
+              </DialogHeader>
+              {selectedProject.cover ? (
+                <div className="max-h-[85vh] overflow-auto border-2 border-primary bg-muted">
+                  <img
+                    src={selectedProject.cover}
+                    alt={`${selectedProject.title} enlarged preview`}
+                    className="h-auto w-full object-contain"
+                  />
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }

@@ -4,7 +4,7 @@ import { useInView } from "./useInView";
 import { Mail, Send, MapPin, Calendar, Github, Linkedin, Facebook, CheckCircle, AlertCircle, Loader } from "lucide-react";
 import { FooterAnimation } from "./FooterAnimation";
 
-const WEB3FORMS_KEY = "c93a347d-68e6-4df6-b5ad-60226427ec08";
+const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 
 function InstagramIcon({ size = 18 }: { size?: number }) {
   return (
