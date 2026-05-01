@@ -4,7 +4,7 @@ import { useInView } from "./useInView";
 import { ExternalLink, Github, ChevronRight, Code } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./ui/dialog";
 
-const filters = ["All", "Client Work", "Open Source", "Automation", "UI/UX", "Personal Project"];
+const filters = ["All", "Client Work", "Open Source", "Automation", "UI/UX", "Data Analytics", "Personal Project"];
 
 const projects = [
   {
@@ -24,7 +24,7 @@ const projects = [
     tag: "Client Work",
     description:
       "Full reservation experience with payment gateway, Google sign-in, MFA, offline support, analytics, Wi-Fi credential issuance, and admin dashboards.",
-    tech: ["Laravel", "Vue", "MySQL", "Tailwind"],
+    tech: ["Laravel", "Vue", "MySQL", "Tailwind", "GCP"],
     url: null,
     cover: "/img/project images/Co-Workspace and Study Hub Reservation System/Screenshot (8752).png",
     color: "#00D4FF",
@@ -89,7 +89,7 @@ const projects = [
       "A local-first AI chatbot powered by open-source LLMs that runs entirely on-device for full privacy. Currently in development.",
     tech: ["Flutter", "LLMs"],
     url: null,
-    cover: null,
+    cover: "/img/project images/istorya/85760453-3f0c-46bb-b51d-ea6c14a6aed8.jfif",
     color: "#FF3366",
   },
   {
@@ -98,9 +98,9 @@ const projects = [
     tag: "Client Work",
     description:
       "Client-facing web application for an aesthetics clinic, featuring appointment booking and management tools.",
-    tech: ["Full-Stack", "Web", "Next.js"],
+    tech: ["Full-Stack", "Web", "Next.js", "AWS"],
     url: null,
-    cover: null,
+    cover: "/img/project images/tinaaesthetics/Screenshot (9319).png",
     color: "#FFB800",
   },
   {
@@ -149,7 +149,7 @@ const projects = [
   {
     id: 14,
     title: "Mapping Academic Dishonesty",
-    tag: "Personal Project",
+    tag: "Data Analytics",
     description:
       "Interactive Streamlit data analytics project for exploring and visualizing academic dishonesty patterns and related data.",
     tech: ["Streamlit", "Python", "Data Visualization"],
@@ -162,9 +162,41 @@ const projects = [
     title: "Papyr",
     tag: "Personal Project",
     description: "Papyr is a native desktop application for researchers and academic writers.",
-    tech: ["In Progress", "Personal Project"],
+    tech: ["In Progress", "Personal Project", "AWS"],
     url: null,
     cover: "/img/project images/Papyr/Screenshot (9298).png",
+    color: "#A855F7",
+  },
+  {
+    id: 16,
+    title: "ACCESS Academic Archive",
+    tag: "Client Work",
+    description:
+      "Academic archive website for ACCESS (Ateneo Circle of Computer Enthusiasts for Study and Success).",
+    tech: ["Web", "Archive", "Academic", "AWS"],
+    url: null,
+    cover: "/img/project images/access/Frame 14.png",
+    color: "#00D4FF",
+  },
+  {
+    id: 17,
+    title: "Decus",
+    tag: "Personal Project",
+    description:
+      "Gamified microcredential platform built with Flutter and the Sui ecosystem, architected for scalable badge issuance and on-chain verification. 2nd place, Sui Builders Program. [Web3]",
+    tech: ["Flutter", "Sui", "Web3"],
+    url: null,
+    cover: "/img/project images/decus/fe56e0d0-f11e-4aab-a899-531d2f4d7d3b.jfif",
+    color: "#FF3366",
+  },
+  {
+    id: 18,
+    title: "QCSP Learning Management System",
+    tag: "Client Work",
+    description: "LMS for the Quantum Computing Society of the Philippines Lecture Series.",
+    tech: ["LMS", "Education", "Web"],
+    url: null,
+    cover: "/img/project images/QCSP LMS/Screenshot (9318).png",
     color: "#A855F7",
   },
 ];
@@ -328,11 +360,17 @@ export function ProjectsSection() {
               </DialogHeader>
               {selectedProject.cover ? (
                 <div className="max-h-[85vh] overflow-auto border-2 border-primary bg-muted">
-                  <img
-                    src={selectedProject.cover}
-                    alt={`${selectedProject.title} enlarged preview`}
-                    className="h-auto w-full object-contain"
-                  />
+                  <div className="flex items-center justify-center p-2">
+                    <img
+                      src={selectedProject.cover}
+                      alt={`${selectedProject.title} enlarged preview`}
+                      className={
+                        selectedProject.title === "DeMilked Website Redesign"
+                          ? "h-auto w-full object-contain"
+                          : "max-h-[80vh] w-auto max-w-full object-contain"
+                      }
+                    />
+                  </div>
                 </div>
               ) : null}
             </div>
