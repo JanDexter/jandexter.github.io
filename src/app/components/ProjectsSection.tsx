@@ -147,10 +147,10 @@ const projects = [
   },
   {
     id: 12,
-    title: "Tina's Wellness Clinic Web App",
+    title: "Tina's Wellness Service Web App",
     tag: "Client Work",
     description:
-      "Client-facing web application for an aesthetics clinic, featuring appointment booking and management tools.",
+      "Client-facing web application for an aesthetics and wellness service, featuring appointment booking and management tools.",
     tech: ["Full-Stack", "Web", "Next.js", "AWS"],
     url: null,
     cover: "/img/project images/tinaaesthetics/Screenshot (9319).png",
