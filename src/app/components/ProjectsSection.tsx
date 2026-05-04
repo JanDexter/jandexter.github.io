@@ -213,7 +213,7 @@ const projects = [
 ];
 
 export function ProjectsSection() {
-  const { ref, inView } = useInView(0.1);
+  const { ref, inView } = useInView(0);
   const [activeFilter, setActiveFilter] = useState("All");
   const [hoveredId, setHoveredId] = useState<number | null>(null);
   const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null);
