@@ -35,6 +35,16 @@ jobs:
     - name: Install dependencies
       run: npm ci
     
+    - name: Check contact form key is set
+      if: github.event_name == 'push'
+      run: |
+        if [ -z "$VITE_WEB3FORMS_KEY" ]; then
+          echo "::error::VITE_WEB3FORMS_KEY is empty in this run. The contact form would be built without a key."
+          exit 1
+        fi
+        echo "VITE_WEB3FORMS_KEY is present (length ${#VITE_WEB3FORMS_KEY})."
+      env:
+        VITE_WEB3FORMS_KEY: ${{ secrets.VITE_WEB3FORMS_KEY }}
     - name: Build all sites
       run: npm run build:all
       env:
