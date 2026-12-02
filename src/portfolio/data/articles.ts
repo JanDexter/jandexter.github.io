@@ -1,0 +1,39 @@
+export interface PortfolioArticle {
+  title: string;
+  url: string;
+  /** ISO date, YYYY-MM-DD */
+  date: string;
+  displayDate: string;
+  platform: string;
+  summary: string;
+}
+
+export const articles: PortfolioArticle[] = [
+  {
+    title: "Who Gets It First? Stop Double Bookings with DynamoDB",
+    url: "https://builder.aws.com/content/3MNYsPl9sJSyPjAO42NHpPk78gZ/who-gets-it-first-stop-double-bookings-with-dynamodb",
+    date: "2026-12-01",
+    displayDate: "December 2026",
+    platform: "AWS Builder Center",
+    summary:
+      "How a version number and one DynamoDB transaction stop two people from booking the same slot, explained in plain steps, plus how to prove it with parallel tests.",
+  },
+  {
+    title: "Teaching Kiro to Newcomers: What a Multi-Agent Workshop Taught Me",
+    url: "https://builder.aws.com/content/3MN9f8WDIhzjPe31BuDWjMES51h/teaching-kiro-to-newcomers-what-a-multi-agent-workshop-taught-me",
+    date: "2026-11-20",
+    displayDate: "November 2026",
+    platform: "AWS Builder Center",
+    summary:
+      "Lessons from a hands-on workshop where beginners used Kiro's specs, steering, hooks, and agents to build disaster-preparedness apps, deploy them on AWS, and pitch them.",
+  },
+  {
+    title: "How to Cheaply Build a Proof of Concept on AWS",
+    url: "https://builder.aws.com/content/3HJp5I8ha6YkCQaVNYuXVdOpOQu/how-to-cheaply-build-a-proof-of-concept-on-aws",
+    date: "2026-08-26",
+    displayDate: "August 2026",
+    platform: "AWS Builder Center",
+    summary:
+      "Keep AWS prototype costs near zero: scale-to-zero compute, right-sized databases, and skipping idle-cost traps like NAT gateways and RDS Proxy.",
+  },
+];

@@ -35,8 +35,8 @@ jobs:
     - name: Install dependencies
       run: npm ci
     
-    - name: Build
-      run: npm run build
+    - name: Build all sites
+      run: npm run build:all
       env:
         VITE_WEB3FORMS_KEY: ${{ secrets.VITE_WEB3FORMS_KEY }}
     
@@ -45,7 +45,22 @@ jobs:
       with:
         path: './dist'
 
+    - name: Deploy Reading site to Cloudflare Pages
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      run: npx wrangler pages deploy dist-read/ --project-name=read-jandexter || (echo "::error::Deployment failed for read.jandexter.me" && exit 1)
+      env:
+        CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+    - name: Deploy Projects site to Cloudflare Pages
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      run: npx wrangler pages deploy dist-projects/ --project-name=projects-jandexter || (echo "::error::Deployment failed for projects.jandexter.me" && exit 1)
+      env:
+        CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
   deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

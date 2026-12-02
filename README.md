@@ -59,9 +59,73 @@ The "Let's Connect" button opens a modal backed by [Web3Forms](https://web3forms
 
 ## Deployment
 
-**GitHub Pages** — GitHub Actions (`.github/workflows/node.js.yml`) builds and deploys on push to `main`.
+This repository produces three independent static sites from a single codebase.
 
-**Vercel** — `vercel.json` rewrites all routes to `index.html` for SPA support.
+### jandexter.me (Portfolio)
+
+| Item | Value |
+|------|-------|
+| Hosting | GitHub Pages |
+| Build command | `npm run build:portfolio` |
+| Output directory | `dist/` |
+| Custom domain | Configured via `CNAME` file in `dist/` |
+
+Deployed automatically by GitHub Actions (`.github/workflows/node.js.yml`) on push to `main`.
+
+### read.jandexter.me (Reading)
+
+| Item | Value |
+|------|-------|
+| Hosting | Cloudflare Pages |
+| Pages project name | `read-jandexter` |
+| Build command | `npm run build:read` then `tsx scripts/prerender.ts reading` |
+| Output directory | `dist-read/` |
+| DNS record type | CNAME |
+| DNS host | `read` |
+| DNS target | `read-jandexter.pages.dev` |
+
+### projects.jandexter.me (Projects)
+
+| Item | Value |
+|------|-------|
+| Hosting | Cloudflare Pages |
+| Pages project name | `projects-jandexter` |
+| Build command | `npm run build:projects` then `tsx scripts/prerender.ts projects` |
+| Output directory | `dist-projects/` |
+| DNS record type | CNAME |
+| DNS host | `projects` |
+| DNS target | `projects-jandexter.pages.dev` |
+
+### Environment Variables / Secrets
+
+The GitHub Actions workflow requires the following secrets for Cloudflare Pages deployment:
+
+| Name | Purpose |
+|------|---------|
+| `CLOUDFLARE_API_TOKEN` | Cloudflare API token with Pages deploy permission |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account ID |
+| `VITE_WEB3FORMS_KEY` | API key for the portfolio contact form (Web3Forms) |
+
+### Build Order (`build:all`)
+
+The `npm run build:all` script builds all three sites sequentially. If any step fails, subsequent steps are skipped.
+
+1. Portfolio — `vite build --config vite.config.portfolio.ts`
+2. Reading — `vite build --config vite.config.read.ts`
+3. Prerender Reading — `tsx scripts/prerender.ts reading`
+4. Projects — `vite build --config vite.config.projects.ts`
+5. Prerender Projects — `tsx scripts/prerender.ts projects`
+
+## Scripts
+
+| Script | Description |
+|--------|-------------|
+| `npm run dev` | Start Vite dev server (localhost:5173) |
+| `npm run build` | Build portfolio site (alias for `build:portfolio`) |
+| `npm run build:portfolio` | Build portfolio site to `dist/` |
+| `npm run build:read` | Build reading site to `dist-read/` |
+| `npm run build:projects` | Build projects site to `dist-projects/` |
+| `npm run build:all` | Build all three sites sequentially (halts on failure) |
 
 ## License
 
