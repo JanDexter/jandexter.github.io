@@ -55,7 +55,7 @@ export function AboutSection() {
             <span className="text-sm">02 // ABOUT</span>
           </div>
           <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(2rem, 5vw, 3rem)" }}>
-            Building delightful systems that blend engineering rigor with visual craft.
+            Building scalable systems and communities.
           </h2>
         </motion.div>
 
