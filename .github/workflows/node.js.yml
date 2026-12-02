@@ -5,6 +5,7 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -36,7 +37,7 @@ jobs:
       run: npm ci
     
     - name: Check contact form key is set
-      if: github.event_name == 'push'
+      if: github.event_name != 'pull_request'
       run: |
         if [ -z "$VITE_WEB3FORMS_KEY" ]; then
           echo "::error::VITE_WEB3FORMS_KEY is empty in this run. The contact form would be built without a key."
@@ -56,7 +57,7 @@ jobs:
         path: './dist'
 
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
