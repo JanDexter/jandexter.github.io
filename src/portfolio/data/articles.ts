@@ -10,6 +10,15 @@ export interface PortfolioArticle {
 
 export const articles: PortfolioArticle[] = [
   {
+    title: "Surviving Traffic: Building Scalable Web Requests",
+    url: "https://builder.aws.com/content/3Mx986wQNLOeqqdX1B8oGzcOEBx/surviving-traffic-building-scalable-web-requests",
+    date: "2026-12-03",
+    displayDate: "December 2026",
+    platform: "AWS Builder Center",
+    summary:
+      "What a 12,000-user load test broke in a serverless app, and three questions to ask about every request: can it skip the highway, exit sooner, or what is it waiting on.",
+  },
+  {
     title: "Who Gets It First? Stop Double Bookings with DynamoDB",
     url: "https://builder.aws.com/content/3MNYsPl9sJSyPjAO42NHpPk78gZ/who-gets-it-first-stop-double-bookings-with-dynamodb",
     date: "2026-12-01",
