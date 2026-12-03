@@ -93,6 +93,9 @@ export const projects: ProjectEntry[] = [
       "Undergraduate thesis: a hybrid pipeline of TESPAR time-domain features, an INT8-quantized CNN, and FedAvg federated learning that runs on-device inference on ESP32 microcontrollers to detect forest intrusion audio.",
     tag: "Data, Machine Learning, and AI",
     technologies: ["Python", "Machine Learning", "ESP32", "SageMaker", "Federated Learning"],
+    links: [
+      { label: "GitHub", url: "https://github.com/JanDexter/forest-intrusion-detection-esp32" },
+    ],
   },
   {
     id: "dengue-warning",
@@ -152,6 +155,9 @@ export const projects: ProjectEntry[] = [
       "Gamified microcredential platform built with Flutter and the Sui ecosystem, architected for scalable badge issuance and on-chain verification. 2nd place, Sui Builders Program.",
     tag: "Personal Project",
     technologies: ["Flutter", "Sui", "Web3"],
+    links: [
+      { label: "GitHub", url: "https://github.com/JanDexter/Decus" },
+    ],
     images: [
       {
         src: "/img/project images/decus/fe56e0d0-f11e-4aab-a899-531d2f4d7d3b.jfif",

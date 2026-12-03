@@ -43,6 +43,14 @@ const experienceGroups: { title: string; entries: ExperienceEntry[] }[] = [
     title: "Volunteer Engineering",
     entries: [
       {
+        period: "2026",
+        role: "AWS Student Builder Group at Ateneo de Davao",
+        highlights: [
+          "Built and maintained a resource sharing system for items like calculators",
+          "Built a highly scalable ticketing system that handles high traffic and concurrent bookings using DynamoDB and Lambda",
+        ],
+      },
+      {
         period: "Apr 2026 - May 2026",
         role: "Lead Software Developer, QCSP",
         highlights: [
@@ -69,15 +77,14 @@ const experienceGroups: { title: string; entries: ExperienceEntry[] }[] = [
       { period: "2026", role: "SBG Leader, AWS Student Builder Group" },
       { period: "2026", role: "Organizer, AWS Student Community Day Mindanao" },
       { period: "2026", role: "Content and Documentation Lead, WebDavao" },
-      { period: "2025-2026", role: "President, ACCESS" },
     ],
   },
   {
     title: "Earlier Roles",
     entries: [
-      { period: "2020-Present", role: "Freelance Graphic Designer" },
-      { period: "2020-Present", role: "Freelance Digital Illustrator" },
-      { period: "2026-Present", role: "Executive Vice President, ACCESS" },
+      { period: "2020-2025", role: "Freelance Graphic Designer" },
+      { period: "2020-2025", role: "Freelance Digital Illustrator" },
+      { period: "2025-2026", role: "President, ACCESS" },
       { period: "2025-2026", role: "Academic Affairs Head, Computer Studies Student Executive Council" },
       { period: "2025-2026", role: "Creatives Head, SAMAHAN Systems Development (SYSDEV)" },
       { period: "2025-2026", role: "UX Designer, SAMAHAN Systems Development (SYSDEV)" },
@@ -86,6 +93,7 @@ const experienceGroups: { title: string; entries: ExperienceEntry[] }[] = [
       { period: "2025", role: "Probe Lead (Communications), NASA Space Apps Challenge Davao" },
       { period: "2022-2023", role: "Memberships Committee Member, Youth Advocates for Climate Action Philippines" },
       { period: "2021-2022", role: "Member, kowd.dev" },
+      { period: "2019-2021", role: "National Olympiad in Informatics Philippines Participant" },
     ],
   },
 ];
