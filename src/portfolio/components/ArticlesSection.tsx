@@ -1,7 +1,10 @@
 import { motion } from "motion/react";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Heart, MessageSquare } from "lucide-react";
 import { useInView } from "./useInView";
 import { articles } from "../data/articles";
+import rawStats from "../data/article-stats.json";
+
+const stats = rawStats as Record<string, { likes: number; comments: number }>;
 
 export function ArticlesSection() {
   const { ref, inView } = useInView(0.1);
@@ -40,6 +43,16 @@ export function ArticlesSection() {
               <p className="mt-3 text-sm text-muted-foreground" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
                 {article.summary}
               </p>
+              {stats[article.url] && (
+                <p className="mt-4 flex items-center gap-4 text-xs text-muted-foreground" style={{ fontFamily: "'Space Mono', monospace" }}>
+                  <span className="inline-flex items-center gap-1" title="Likes on AWS Builder Center">
+                    <Heart size={14} aria-hidden="true" /> {stats[article.url].likes}<span className="sr-only"> likes</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1" title="Comments on AWS Builder Center">
+                    <MessageSquare size={14} aria-hidden="true" /> {stats[article.url].comments}<span className="sr-only"> comments</span>
+                  </span>
+                </p>
+              )}
               <p className="mt-4 inline-flex items-center gap-2 text-xs font-bold" style={{ fontFamily: "'Space Mono', monospace" }}>
                 Read on AWS Builder Center <ExternalLink size={14} aria-hidden="true" />
               </p>

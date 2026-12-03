@@ -36,6 +36,11 @@ jobs:
     - name: Install dependencies
       run: npm ci
     
+    - name: Refresh article stats
+      if: github.event_name != 'pull_request'
+      run: npm run stats
+      continue-on-error: true
+
     - name: Check contact form key is set
       if: github.event_name != 'pull_request'
       run: |
@@ -57,7 +62,7 @@ jobs:
         path: './dist'
 
   deploy:
-    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -9,7 +9,8 @@
     "build:read": "vite build --config vite.config.read.ts",
     "build:projects": "vite build --config vite.config.projects.ts",
     "build:all": "tsx scripts/build-all.ts",
-    "dev": "vite"
+    "dev": "vite",
+    "stats": "tsx scripts/fetch-article-stats.ts"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",
