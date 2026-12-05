@@ -1,0 +1,1 @@
+import{r as e}from"./main-DNT_l_mT.js";function f(t=.3){const n=e.useRef(null),[c,i]=e.useState(!1);return e.useEffect(()=>{const r=n.current;if(!r)return;const s=new IntersectionObserver(([o])=>{o.isIntersecting&&i(!0)},{threshold:t});return s.observe(r),()=>s.disconnect()},[t]),{ref:n,inView:c}}export{f as u};

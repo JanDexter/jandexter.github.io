@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="JD icon">
+  <!-- Offset shadow like the in-page logo badge -->
+  <rect x="8" y="8" width="36" height="36" fill="#C8FF00" />
+  <!-- Main square -->
+  <rect x="4" y="4" width="36" height="36" fill="#1a1a1a" />
+  <!-- Top stripe -->
+  <rect x="4" y="4" width="36" height="5" fill="#C8FF00" />
+  <!-- Centered JD mark -->
+  <text
+    x="22"
+    y="30"
+    text-anchor="middle"
+    font-family="'Space Mono', ui-monospace, SFMono-Regular, 'Courier New', monospace"
+    font-size="14"
+    font-weight="700"
+    fill="#F5F0E8"
+  >JD</text>
+</svg>
