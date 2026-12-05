@@ -31,7 +31,7 @@ const experienceGroups: { title: string; entries: ExperienceEntry[] }[] = [
         ],
       },
       {
-        period: "2021 - 2022",
+        period: "2021 - 2025",
         role: "Freelance Data Analyst, Independent",
         highlights: [
           "Extracted and processed raw genetic research data using Python to clean, format, and structure datasets for analysis in R",
@@ -42,6 +42,7 @@ const experienceGroups: { title: string; entries: ExperienceEntry[] }[] = [
   {
     title: "Volunteer Engineering",
     entries: [
+      { period: "2026", role: "Cloud Club Lead, AWS Learning Club - ACCESS" },
       {
         period: "2026",
         role: "AWS Student Builder Group at Ateneo de Davao",
