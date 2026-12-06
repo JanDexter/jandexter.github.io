@@ -24,20 +24,21 @@ const experienceGroups: { title: string; entries: ExperienceEntry[] }[] = [
         ],
       },
       {
+        period: "Jan 2021 - Jul 2025",
+        role: "Freelance Data Analyst, Independent",
+        highlights: [
+          "Extracted and processed raw genetic research data using Python to clean, format, and structure datasets for analysis in R",
+          "Preprocessed large-scale research data by handling missing values, normalizing formats, and ensuring data integrity",
+        ],
+      },
+      {
         period: "Oct 2021 - Mar 2022",
         role: "Big Data Analytics and Visualization Intern, PSHS-SRC",
         highlights: [
           "Supported data-driven decision-making for institutional stakeholders by transforming raw multi-sector data with advanced analytical techniques and visualizations to deliver strategic reporting dashboards",
         ],
       },
-      {
-        period: "2021 - 2025",
-        role: "Freelance Data Analyst, Independent",
-        highlights: [
-          "Extracted and processed raw genetic research data using Python to clean, format, and structure datasets for analysis in R",
-          "Preprocessed large-scale research data by handling missing values, normalizing formats, and ensuring data integrity",
-        ],
-      },    ],
+    ],
   },
   {
     title: "Volunteer Engineering",
