@@ -1,18 +1,22 @@
 {
   "https://builder.aws.com/content/3Mx986wQNLOeqqdX1B8oGzcOEBx/surviving-traffic-building-scalable-web-requests": {
-    "likes": 9,
-    "comments": 5
+    "likes": 17,
+    "comments": 6
   },
   "https://builder.aws.com/content/3MNYsPl9sJSyPjAO42NHpPk78gZ/who-gets-it-first-stop-double-bookings-with-dynamodb": {
-    "likes": 6,
-    "comments": 3
+    "likes": 11,
+    "comments": 6
   },
   "https://builder.aws.com/content/3MN9f8WDIhzjPe31BuDWjMES51h/teaching-kiro-to-newcomers-what-a-multi-agent-workshop-taught-me": {
-    "likes": 10,
+    "likes": 15,
     "comments": 3
   },
   "https://builder.aws.com/content/3HJp5I8ha6YkCQaVNYuXVdOpOQu/how-to-cheaply-build-a-proof-of-concept-on-aws": {
-    "likes": 7,
+    "likes": 12,
     "comments": 2
+  },
+  "https://builder.aws.com/content/3N6LZVFLPmAsp5QJEvgxcQVdZCV/build-beyond-how-two-student-chapters-powered-mindanaos-largest-aws-student-community-day": {
+    "likes": 15,
+    "comments": 8
   }
 }

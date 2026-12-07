@@ -10,6 +10,15 @@ export interface PortfolioArticle {
 
 export const articles: PortfolioArticle[] = [
   {
+    title: "Build Beyond: How Two Student Chapters Powered Mindanao's Largest AWS Student Community Day",
+    url: "https://builder.aws.com/content/3N6LZVFLPmAsp5QJEvgxcQVdZCV/build-beyond-how-two-student-chapters-powered-mindanaos-largest-aws-student-community-day",
+    date: "2026-12-07",
+    displayDate: "December 2026",
+    platform: "AWS Builder Center",
+    summary:
+      "How AWS Student Builder Groups at Ateneo de Davao and UP Mindanao teamed up with 17 partner communities to host 400+ builders from six provinces for talks, workshops, and a CTF.",
+  },
+  {
     title: "Surviving Traffic: Building Scalable Web Requests",
     url: "https://builder.aws.com/content/3Mx986wQNLOeqqdX1B8oGzcOEBx/surviving-traffic-building-scalable-web-requests",
     date: "2026-12-03",

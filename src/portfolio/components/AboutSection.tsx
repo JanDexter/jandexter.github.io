@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { useInView } from "./useInView";
+import { articles } from "../data/articles";
 import { useEffect, useState } from "react";
 
 const focusAreas = [
@@ -97,7 +98,7 @@ export function AboutSection() {
               {[
                 { num: "17+", label: "Production Apps" },
                 { num: "10", label: "Talks Given" },
-                { num: "3", label: "Articles Published" },
+                { num: String(articles.length), label: "Articles Published" },
               ].map((s) => (
                 <div
                   key={s.label}

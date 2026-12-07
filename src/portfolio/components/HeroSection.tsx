@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "motion/react";
 import { Github, Linkedin, Facebook, Mail, ArrowDown } from "lucide-react";
+import { articles } from "../data/articles";
 
 function InstagramIcon({ size = 16 }: { size?: number }) {
   return (
@@ -22,7 +23,7 @@ const roles = [
 const stats = [
   { value: "17+", label: "Production apps" },
   { value: "10", label: "Talks given" },
-  { value: "3", label: "Articles published" },
+  { value: String(articles.length), label: "Articles published" },
 ];
 
 const CHECKER_BG = {
