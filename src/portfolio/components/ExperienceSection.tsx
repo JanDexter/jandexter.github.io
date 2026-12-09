@@ -14,12 +14,19 @@ const experienceGroups: { title: string; entries: ExperienceEntry[] }[] = [
     title: "Professional Experience",
     entries: [
       {
-        period: "May 2026 - Sep 2026",
+        period: "Jul 2026 - Sep 2026",
         role: "Full Stack Product Engineer (Remote), Eulap",
         highlights: [
-          "Designed and deployed AWS infrastructure (CDK, Aurora Serverless v2) for a B2B SaaS platform sized for 10,000-user bursts, kept under 300 USD/month",
-          "Built a distributed capacity orchestration platform in Node.js/TypeScript, using a queue to eliminate state race conditions",
-          "Worked with PearlPay leadership to fix webhook and failure-state edge cases in 2 business days",
+          "Partnered directly with PearlPay leadership to debug payment API edge cases and webhooks, resolving a launch blocker in 2 business days",
+          "Engineered an Amazon Textract document-extraction fallback pipeline to keep user flows operational when third-party partner APIs failed",
+          "Shipped end-to-end features across TypeScript, Node.js, and AWS serverless services in close collaboration with product and engineering leads",
+        ],
+      },
+      {
+        period: "May 2026 - Jul 2026",
+        role: "Cloud Engineer Intern (Remote), Eulap",
+        highlights: [
+          "Architected a burst-tolerant distributed capacity platform using TypeScript, Node.js, AWS CDK, Aurora Serverless v2, and SQS",
         ],
       },
       {
