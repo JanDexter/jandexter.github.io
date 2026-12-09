@@ -203,9 +203,13 @@ export const projects: ProjectEntry[] = [
       "Desktop app in Rust for researchers that combines note-taking, citation management, and a LaTeX editor, with real-time collaboration, bidirectional reference lookup, and optional local or cloud AI summaries. Multi-threaded background workers keep large LaTeX documents fast.",
     tag: "Personal Project",
     technologies: ["Rust", "WebSockets", "LaTeX", "AI", "In Progress"],
+    links: [
+      { label: "Live Site", url: "https://papyr.jandexter.me" },
+      { label: "GitHub", url: "https://github.com/JanDexter/papyr/" },
+    ],
     images: [
       {
-        src: "/img/project images/Papyr/Screenshot (9298).png",
+        src: "/img/project images/Papyr/latex-editor.png",
         alt: "Papyr desktop application for researchers",
       },
     ],
