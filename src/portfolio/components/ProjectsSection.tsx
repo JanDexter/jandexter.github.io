@@ -39,7 +39,7 @@ export function ProjectsSection() {
     activeFilter === "All" ? projects : projects.filter((project) => project.tag === activeFilter);
 
   return (
-    <section id="projects" className="min-h-screen py-28 px-6" ref={ref}>
+    <section id="projects" className="min-h-screen scroll-mt-6 py-28 px-6" ref={ref}>
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, x: -30 }}

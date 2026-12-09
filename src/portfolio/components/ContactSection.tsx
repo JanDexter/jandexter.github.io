@@ -58,7 +58,7 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="min-h-screen py-20 px-6" ref={ref}>
+    <section id="contact" className="min-h-screen scroll-mt-6 py-20 px-6" ref={ref}>
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, x: -30 }}

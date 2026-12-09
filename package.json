@@ -4,8 +4,8 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "build": "vite build --config vite.config.portfolio.ts",
-    "build:portfolio": "vite build --config vite.config.portfolio.ts",
+    "build": "npm run build:portfolio",
+    "build:portfolio": "vite build --config vite.config.portfolio.ts && tsx scripts/postbuild-seo.ts",
     "dev": "vite",
     "stats": "tsx scripts/fetch-article-stats.ts"
   },

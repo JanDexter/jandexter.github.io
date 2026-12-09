@@ -2,6 +2,13 @@ import { motion } from "motion/react";
 import { useInView } from "./useInView";
 type ExperienceEntry = { period: string; role: string; highlights?: string[] };
 
+const groupIds: Record<string, string> = {
+  "Professional Experience": "professional-experience",
+  "Volunteer Engineering": "volunteer-engineering",
+  "Affiliations": "affiliations",
+  "Earlier Roles": "earlier-roles",
+};
+
 const experienceGroups: { title: string; entries: ExperienceEntry[] }[] = [
   {
     title: "Professional Experience",
@@ -104,7 +111,7 @@ export function ExperienceSection() {
   const { ref, inView } = useInView(0.1);
 
   return (
-    <section id="experience" className="min-h-screen py-28 px-6" ref={ref}>
+    <section id="experience" className="min-h-screen scroll-mt-6 py-28 px-6" ref={ref}>
       <div className="max-w-6xl mx-auto">
         <motion.div initial={{ opacity: 0, x: -30 }} animate={inView ? { opacity: 1, x: 0 } : {}} className="mb-16">
           <div className="inline-block bg-[#F7CC47] text-[#1a1a1a] border-3 border-primary px-4 py-2 shadow-[4px_4px_0px_0px_#1a1a1a] dark:shadow-[4px_4px_0px_0px_#ffffff] mb-4" style={{ fontFamily: "'Space Mono', monospace" }}>
@@ -114,13 +121,16 @@ export function ExperienceSection() {
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-6">
-          {experienceGroups.map((group, i) => (
+          {experienceGroups.map((group, i) => {
+            const groupId = groupIds[group.title];
+            return (
             <motion.article
               key={group.title}
+              id={groupId}
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.1 + i * 0.12 }}
-              className="bg-card border-3 border-primary p-5 shadow-[6px_6px_0px_0px_#1a1a1a]"
+              className="scroll-mt-8 bg-card border-3 border-primary p-5 shadow-[6px_6px_0px_0px_#1a1a1a]"
             >
               <h3 className="mb-4" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{group.title}</h3>
               <div className="space-y-3">
@@ -141,7 +151,8 @@ export function ExperienceSection() {
                 ))}
               </div>
             </motion.article>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

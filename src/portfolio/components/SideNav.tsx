@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ChevronUp, X } from "lucide-react";
+import { navigateToAnchor } from "../utils/navigateToAnchor";
 
 type NavItem = { id: string; label: string; href?: string };
 const sections: NavItem[] = [
@@ -60,7 +61,7 @@ function useActiveSection() {
 }
 
 function scrollTo(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  navigateToAnchor(id, { updateHistory: "push", smooth: true });
 }
 
 /** Desktop side nav — hidden below md */

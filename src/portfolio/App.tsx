@@ -1,20 +1,40 @@
-import { Suspense, lazy } from "react";
+import { useEffect } from "react";
 import { HeroSection } from "./components/HeroSection";
 import { SideNav, MobileNav } from "./components/SideNav";
 import { CustomCursor } from "./components/CustomCursor";
+import { AboutSection } from "./components/AboutSection";
+import { ExperienceSection } from "./components/ExperienceSection";
+import { InsightsSection } from "./components/InsightsSection";
+import { ArticlesSection } from "./components/ArticlesSection";
+import { ProjectsSection } from "./components/ProjectsSection";
+import { SkillsSection } from "./components/SkillsSection";
+import { EducationSection } from "./components/EducationSection";
+import { ContactSection } from "./components/ContactSection";
 import { LogoBadge } from "@/shared/components/LogoBadge";
 import { ThemeToggle } from "@/shared/components/ThemeToggle";
-
-const AboutSection = lazy(() => import("./components/AboutSection").then((m) => ({ default: m.AboutSection })));
-const ExperienceSection = lazy(() => import("./components/ExperienceSection").then((m) => ({ default: m.ExperienceSection })));
-const InsightsSection = lazy(() => import("./components/InsightsSection").then((m) => ({ default: m.InsightsSection })));
-const ArticlesSection = lazy(() => import("./components/ArticlesSection").then((m) => ({ default: m.ArticlesSection })));
-const ProjectsSection = lazy(() => import("./components/ProjectsSection").then((m) => ({ default: m.ProjectsSection })));
-const SkillsSection = lazy(() => import("./components/SkillsSection").then((m) => ({ default: m.SkillsSection })));
-const EducationSection = lazy(() => import("./components/EducationSection").then((m) => ({ default: m.EducationSection })));
-const ContactSection = lazy(() => import("./components/ContactSection").then((m) => ({ default: m.ContactSection })));
+import { navigateToAnchor } from "./utils/navigateToAnchor";
 
 export default function App() {
+  useEffect(() => {
+    const syncFromHash = (smooth: boolean) => {
+      if (window.location.hash) {
+        navigateToAnchor(window.location.hash, {
+          updateHistory: "replace",
+          smooth,
+        });
+      }
+    };
+
+    const rafId = requestAnimationFrame(() => syncFromHash(false));
+    const onHashChange = () => syncFromHash(true);
+    window.addEventListener("hashchange", onHashChange);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("hashchange", onHashChange);
+    };
+  }, []);
+
   return (
     <div className="relative scroll-smooth overflow-x-hidden">
       <CustomCursor />
@@ -25,16 +45,14 @@ export default function App() {
       <MobileNav />
       <main className="relative z-10 lg:px-36">
         <HeroSection />
-        <Suspense fallback={null}>
-          <AboutSection />
-          <ExperienceSection />
-          <InsightsSection />
-          <ArticlesSection />
-          <ProjectsSection />
-          <SkillsSection />
-          <EducationSection />
-          <ContactSection />
-        </Suspense>
+        <AboutSection />
+        <ExperienceSection />
+        <InsightsSection />
+        <ArticlesSection />
+        <ProjectsSection />
+        <SkillsSection />
+        <EducationSection />
+        <ContactSection />
       </main>
     </div>
   );

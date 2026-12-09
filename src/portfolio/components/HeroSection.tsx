@@ -57,7 +57,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="min-h-screen flex items-center justify-center px-4 py-14 md:px-6 md:py-28 relative overflow-hidden"
+      className="min-h-screen scroll-mt-6 flex items-center justify-center px-4 py-14 md:px-6 md:py-28 relative overflow-hidden"
     >
       <div className="max-w-6xl w-full">
         <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-12 lg:items-center">

@@ -1,4 +1,5 @@
 export interface PortfolioArticle {
+  id: string;
   title: string;
   url: string;
   /** ISO date, YYYY-MM-DD */
@@ -10,6 +11,7 @@ export interface PortfolioArticle {
 
 export const articles: PortfolioArticle[] = [
   {
+    id: "article-build-beyond-aws-student-community-day",
     title: "Build Beyond: How Two Student Chapters Powered Mindanao's Largest AWS Student Community Day",
     url: "https://builder.aws.com/content/3N6LZVFLPmAsp5QJEvgxcQVdZCV/build-beyond-how-two-student-chapters-powered-mindanaos-largest-aws-student-community-day",
     date: "2026-12-07",
@@ -19,6 +21,7 @@ export const articles: PortfolioArticle[] = [
       "How AWS Student Builder Groups at Ateneo de Davao and UP Mindanao teamed up with 17 partner communities to host 400+ builders from six provinces for talks, workshops, and a CTF.",
   },
   {
+    id: "article-surviving-traffic-scalable-web-requests",
     title: "Surviving Traffic: Building Scalable Web Requests",
     url: "https://builder.aws.com/content/3Mx986wQNLOeqqdX1B8oGzcOEBx/surviving-traffic-building-scalable-web-requests",
     date: "2026-12-03",
@@ -28,6 +31,7 @@ export const articles: PortfolioArticle[] = [
       "What a 12,000-user load test broke in a serverless app, and three questions to ask about every request: can it skip the highway, exit sooner, or what is it waiting on.",
   },
   {
+    id: "article-stop-double-bookings-with-dynamodb",
     title: "Who Gets It First? Stop Double Bookings with DynamoDB",
     url: "https://builder.aws.com/content/3MNYsPl9sJSyPjAO42NHpPk78gZ/who-gets-it-first-stop-double-bookings-with-dynamodb",
     date: "2026-12-01",
@@ -37,6 +41,7 @@ export const articles: PortfolioArticle[] = [
       "How a version number and one DynamoDB transaction stop two people from booking the same slot, explained in plain steps, plus how to prove it with parallel tests.",
   },
   {
+    id: "article-teaching-kiro-multi-agent-workshop",
     title: "Teaching Kiro to Newcomers: What a Multi-Agent Workshop Taught Me",
     url: "https://builder.aws.com/content/3MN9f8WDIhzjPe31BuDWjMES51h/teaching-kiro-to-newcomers-what-a-multi-agent-workshop-taught-me",
     date: "2026-11-20",
@@ -46,6 +51,7 @@ export const articles: PortfolioArticle[] = [
       "Lessons from a hands-on workshop where beginners used Kiro's specs, steering, hooks, and agents to build disaster-preparedness apps, deploy them on AWS, and pitch them.",
   },
   {
+    id: "article-cheaply-build-poc-on-aws",
     title: "How to Cheaply Build a Proof of Concept on AWS",
     url: "https://builder.aws.com/content/3HJp5I8ha6YkCQaVNYuXVdOpOQu/how-to-cheaply-build-a-proof-of-concept-on-aws",
     date: "2026-08-26",

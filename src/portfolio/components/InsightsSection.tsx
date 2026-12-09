@@ -107,7 +107,7 @@ export function InsightsSection() {
   const { ref, inView } = useInView(0.1);
 
   return (
-    <section id="insights" className="min-h-screen py-28 px-6" ref={ref}>
+    <section id="insights" className="min-h-screen scroll-mt-6 py-28 px-6" ref={ref}>
       <div className="max-w-6xl mx-auto">
         <motion.div initial={{ opacity: 0, x: -30 }} animate={inView ? { opacity: 1, x: 0 } : {}} className="mb-12">
           <div className="inline-block bg-[#00D4FF] text-[#1a1a1a] border-3 border-primary px-4 py-2 shadow-[4px_4px_0px_0px_#1a1a1a] dark:shadow-[4px_4px_0px_0px_#ffffff] mb-4" style={{ fontFamily: "'Space Mono', monospace" }}>

@@ -3,31 +3,40 @@ import { ExternalLink, Heart, MessageSquare } from "lucide-react";
 import { useInView } from "./useInView";
 import { articles } from "../data/articles";
 import rawStats from "../data/article-stats.json";
+import { BuilderCenterAd } from "./BuilderCenterAd";
 
 const stats = rawStats as Record<string, { likes: number; comments: number }>;
 
 export function ArticlesSection() {
   const { ref, inView } = useInView(0.1);
   return (
-    <section id="articles" className="min-h-screen py-28 px-6" ref={ref}>
+    <section id="articles" className="min-h-screen scroll-mt-6 py-28 px-6" ref={ref}>
       <div className="max-w-6xl mx-auto">
-        <motion.div initial={{ opacity: 0, x: -30 }} animate={inView ? { opacity: 1, x: 0 } : {}} className="mb-12">
+        <motion.div
+          initial={false}
+          animate={inView ? { opacity: 1, x: 0 } : { opacity: 1, x: 0 }}
+          className="mb-8"
+        >
           <div className="inline-block bg-[#F7CC47] text-[#1a1a1a] border-3 border-primary px-4 py-2 shadow-[4px_4px_0px_0px_#1a1a1a] dark:shadow-[4px_4px_0px_0px_#ffffff] mb-4" style={{ fontFamily: "'Space Mono', monospace" }}>
             <span className="text-sm">// ARTICLES</span>
           </div>
           <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(2rem, 5vw, 3rem)" }}>Articles and Technical Writing</h2>
         </motion.div>
+
+        <BuilderCenterAd />
+
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {articles.map((article, i) => (
             <motion.a
               key={article.url}
+              id={article.id}
               href={article.url}
               target="_blank"
               rel="noreferrer noopener"
-              initial={{ opacity: 0, y: 30 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.1 + i * 0.1 }}
-              className="block no-underline text-card-foreground bg-card border-3 border-primary p-6 shadow-[6px_6px_0px_0px_#1a1a1a] hover:shadow-[3px_3px_0px_0px_#1a1a1a] hover:translate-x-[3px] hover:translate-y-[3px] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              initial={false}
+              animate={inView ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
+              transition={{ delay: 0.05 + i * 0.05 }}
+              className="block scroll-mt-8 no-underline text-card-foreground bg-card border-3 border-primary p-6 shadow-[6px_6px_0px_0px_#1a1a1a] hover:shadow-[3px_3px_0px_0px_#1a1a1a] hover:translate-x-[3px] hover:translate-y-[3px] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <time
                 dateTime={article.date}

@@ -40,7 +40,7 @@ export function EducationSection() {
   const { ref, inView } = useInView(0.2);
 
   return (
-    <section id="education" className="min-h-screen py-28 px-6" ref={ref}>
+    <section id="education" className="min-h-screen scroll-mt-6 py-28 px-6" ref={ref}>
       <div className="max-w-6xl mx-auto">
         <motion.div initial={{ opacity: 0, x: -30 }} animate={inView ? { opacity: 1, x: 0 } : {}} className="mb-12">
           <div className="inline-block bg-[#FF3366] text-white border-3 border-primary px-4 py-2 shadow-[4px_4px_0px_0px_#1a1a1a] dark:shadow-[4px_4px_0px_0px_#ffffff] mb-4" style={{ fontFamily: "'Space Mono', monospace" }}>
@@ -72,7 +72,7 @@ export function EducationSection() {
           ))}
         </div>
 
-        <h3 className="mt-10 mb-4" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Certifications</h3>
+        <h3 id="certifications" className="mt-10 mb-4 scroll-mt-8" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Certifications</h3>
         <div className="space-y-4">
           {certifications.map((cert) => (
             <article
