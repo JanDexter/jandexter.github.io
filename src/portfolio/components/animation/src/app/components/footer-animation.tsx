@@ -70,11 +70,12 @@ function drawRunner(
   const y = feetY - figH - bounce;
 
   // Head
+  const headX = x + p;
   for (let dx = 0; dx < 3; dx++)
     for (let dy = 0; dy < 3; dy++)
-      px(ctx, x + dx * p, y + dy * p, p, skinC);
+      px(ctx, headX + dx * p, y + dy * p, p, skinC);
 
-  px(ctx, x + p, y + 3 * p, p, skinC);
+  px(ctx, headX + p, y + 3 * p, p, skinC);
 
   const lean = 0.8;
   for (let i = 0; i < 5; i++) {
