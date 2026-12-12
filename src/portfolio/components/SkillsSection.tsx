@@ -9,7 +9,7 @@ const skillLogos: Record<string, string> = {
   Terraform: S + "terraform.svg", GCP: S + "gcp.svg", Cloudflare: S + "cloudflare.svg", Docker: S + "docker.svg", "CI/CD": S + "githubactions.svg", k6: S + "k6.svg",
   TypeScript: S + "typescript.svg", "Node.js": S + "nodejs.svg", React: S + "react.svg", "Next.js": S + "nextjs.svg", Python: S + "python.svg", Rust: S + "rust.svg",
   PostgreSQL: S + "postgresql.svg", Supabase: S + "supabase.svg", MySQL: S + "mysql.svg", Redis: S + "redis.svg", MongoDB: S + "mongodb.svg",
-  "Claude Code": S + "claude.svg", Kiro: "/logos/orgs/kiro.svg", "MCP server development": S + "mcp.svg",
+  "Claude Code": S + "claude.svg", Kiro: "/logos/orgs/kiro.svg", Codex: S + "codex.svg", "MCP server development": S + "mcp.svg",
   Figma: S + "figma.svg", "Adobe Photoshop": "/img/photoshop.png", "Adobe Illustrator": "/img/illustrator.png", "Adobe After Effects": "/img/after-effects.png", Blender: "/img/blender-2.svg",
 };
 
@@ -17,7 +17,7 @@ const skillCategories = [
   { title: "Cloud & DevOps", items: ["AWS CDK / CloudFormation", "Lambda", "Aurora", "RDS Proxy", "SQS", "Terraform", "GCP", "Cloudflare", "Docker", "CI/CD", "k6"] },
   { title: "Languages & Core", items: ["TypeScript", "Node.js", "React", "Next.js", "Python", "Rust"] },
   { title: "Databases", items: ["PostgreSQL", "Supabase", "MySQL", "Redis", "MongoDB"] },
-  { title: "AI & Workflows", items: ["Claude Code", "Kiro", "MCP server development", "Spec-driven workflows"] },
+  { title: "AI & Workflows", items: ["Claude Code", "Kiro", "Codex", "OpenCode", "Local LLMs", "MCP server development", "Spec-driven workflows"] },
   { title: "Design and UI/UX", items: ["Figma", "Adobe Photoshop", "Adobe Illustrator", "Adobe After Effects", "Blender"] },
 ];
 

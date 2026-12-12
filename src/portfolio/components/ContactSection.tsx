@@ -3,6 +3,8 @@ import { useState } from "react";
 import { useInView } from "./useInView";
 import { Mail, Send, MapPin, Calendar, Github, Linkedin, Facebook, CheckCircle, AlertCircle, Loader } from "lucide-react";
 import { FooterAnimation } from "./FooterAnimation";
+import { BUILDER_CENTER_PROFILE_URL } from "../data/builder-center-promo";
+import { AwsLogo } from "./AwsLogo";
 
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 
@@ -109,13 +111,14 @@ export function ContactSection() {
 
             <div className="mt-auto">
             <p className="text-xs uppercase tracking-[0.15em] text-muted-foreground mb-2" style={{ fontFamily: "'Space Mono', monospace" }}>Socials</p>
-            <div className="flex gap-2" style={{ fontFamily: "'Space Mono', monospace" }}>
+            <div className="flex flex-wrap gap-2" style={{ fontFamily: "'Space Mono', monospace" }}>
               {[
                 { icon: Mail, label: "Email", href: "mailto:diazjandexter@gmail.com" },
                 { icon: Facebook, label: "Facebook", href: "https://www.facebook.com/jan.dexter.23/" },
                 { icon: InstagramIcon, label: "IG", href: "https://instagram.com/jandexterdiaz", navigate: true },
                 { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/jan-dexter/" },
                 { icon: Github, label: "GitHub", href: "https://github.com/JanDexter" },
+                { icon: AwsLogo, label: "AWS Builder Center", href: BUILDER_CENTER_PROFILE_URL },
               ].map(({ icon: Icon, label, href, navigate }) => (
                 <a
                   key={label}

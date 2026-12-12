@@ -1,3 +1,5 @@
+export const BUILDER_CENTER_PROFILE_URL = "https://builder.aws.com/community/@jandexter";
+
 export const BUILDER_CENTER_INVITE_URL =
   "https://builder.aws.com?inviteId=096012c0-f321-4b52-b8ea-8192585a2fba";
 

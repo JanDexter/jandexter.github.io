@@ -11,6 +11,16 @@ export interface PortfolioArticle {
 
 export const articles: PortfolioArticle[] = [
   {
+    id: "article-aws-iam-least-privilege",
+    title: "It’s Just an IAM User, Right? A Lesson in AWS Least Privilege",
+    url: "https://builder.aws.com/content/3NI73YVAdy4ntHV3PP9tcz9yGJF/its-just-an-iam-user-right-a-lesson-in-aws-least-privilege",
+    date: "2026-12-10",
+    displayDate: "December 2026",
+    platform: "AWS Builder Center",
+    summary:
+      "Lessons from setting up a restricted AWS administrator and troubleshooting IAM policies, MFA enrollment, and permissions boundaries.",
+  },
+  {
     id: "article-build-beyond-aws-student-community-day",
     title: "Build Beyond: How Two Student Chapters Powered Mindanao's Largest AWS Student Community Day",
     url: "https://builder.aws.com/content/3N6LZVFLPmAsp5QJEvgxcQVdZCV/build-beyond-how-two-student-chapters-powered-mindanaos-largest-aws-student-community-day",

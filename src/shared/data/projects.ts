@@ -40,6 +40,24 @@ export interface ProjectEntry {
 
 export const projects: ProjectEntry[] = [
   {
+    id: "papyr",
+    title: "Papyr",
+    description:
+      "Open-core Rust desktop app for researchers that combines note-taking, citation management, and a LaTeX editor, with real-time collaboration, bidirectional reference lookup, and optional local or cloud AI summaries. Multi-threaded background workers keep large LaTeX documents fast.",
+    tag: "Open Source",
+    technologies: ["Rust", "WebSockets", "LaTeX", "AI", "In Progress"],
+    links: [
+      { label: "Live Site", url: "https://papyr.jandexter.me" },
+      { label: "GitHub", url: "https://github.com/JanDexter/papyr/" },
+    ],
+    images: [
+      {
+        src: "/img/project images/Papyr/latex-editor.png",
+        alt: "Papyr desktop application for researchers",
+      },
+    ],
+  },
+  {
     id: "pleks",
     title: "Pleks",
     description:
@@ -53,28 +71,10 @@ export const projects: ProjectEntry[] = [
       "TypeScript",
       "Cloudflare Pages",
     ],
-    links: [
-      { label: "Live Patient Portal", url: "https://pleks.pages.dev/" },
-      { label: "Live Therapist Portal", url: "https://pleks.pages.dev/therapist" },
-    ],
     images: [
       {
         src: "/img/project images/Pleks/Pleks.jpeg",
         alt: "Pleks patient home screen in Cebuano with a quick pain check-in slider and upcoming appointments",
-      },
-    ],
-    demoCredentials: [
-      {
-        portalLabel: "Patient Portal",
-        portalLinkLabel: "Live Patient Portal",
-        email: "patient1@pleks.app",
-        password: "12345",
-      },
-      {
-        portalLabel: "Therapist Portal",
-        portalLinkLabel: "Live Therapist Portal",
-        email: "therapist1@pleks.app",
-        password: "12345",
       },
     ],
   },
@@ -193,24 +193,6 @@ export const projects: ProjectEntry[] = [
       {
         src: "/img/project images/access/Frame 14.png",
         alt: "ACCESS Academic Archive interface",
-      },
-    ],
-  },
-  {
-    id: "papyr",
-    title: "Papyr",
-    description:
-      "Desktop app in Rust for researchers that combines note-taking, citation management, and a LaTeX editor, with real-time collaboration, bidirectional reference lookup, and optional local or cloud AI summaries. Multi-threaded background workers keep large LaTeX documents fast.",
-    tag: "Personal Project",
-    technologies: ["Rust", "WebSockets", "LaTeX", "AI", "In Progress"],
-    links: [
-      { label: "Live Site", url: "https://papyr.jandexter.me" },
-      { label: "GitHub", url: "https://github.com/JanDexter/papyr/" },
-    ],
-    images: [
-      {
-        src: "/img/project images/Papyr/latex-editor.png",
-        alt: "Papyr desktop application for researchers",
       },
     ],
   },

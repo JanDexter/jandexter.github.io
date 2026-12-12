@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { motion } from "motion/react";
 import { Github, Linkedin, Facebook, Mail, ArrowDown } from "lucide-react";
 import { articles } from "../data/articles";
+import { BUILDER_CENTER_PROFILE_URL } from "../data/builder-center-promo";
+import { AwsLogo } from "./AwsLogo";
 
 function InstagramIcon({ size = 16 }: { size?: number }) {
   return (
@@ -183,7 +185,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.84 }}
-              className="flex gap-2 mb-5 md:mb-7"
+              className="flex flex-wrap gap-2 mb-5 md:mb-7"
               style={{ fontFamily: "'Space Mono', monospace" }}
             >
               {[
@@ -192,6 +194,7 @@ export function HeroSection() {
                 { icon: InstagramIcon, label: "Instagram", href: "https://instagram.com/jandexterdiaz", navigate: true },
                 { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/jan-dexter/" },
                 { icon: Github, label: "GitHub", href: "https://github.com/JanDexter" },
+                { icon: AwsLogo, label: "AWS Builder Center", href: BUILDER_CENTER_PROFILE_URL },
               ].map(({ icon: Icon, label, href, navigate }) => (
                 <a
                   key={label}
