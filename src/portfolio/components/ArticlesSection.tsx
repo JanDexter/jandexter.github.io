@@ -27,16 +27,13 @@ export function ArticlesSection() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {articles.map((article, i) => (
-            <motion.a
+            <motion.article
               key={article.url}
               id={article.id}
-              href={article.url}
-              target="_blank"
-              rel="noreferrer noopener"
               initial={false}
               animate={inView ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
               transition={{ delay: 0.05 + i * 0.05 }}
-              className="block scroll-mt-8 no-underline text-card-foreground bg-card border-3 border-primary p-6 shadow-[6px_6px_0px_0px_#1a1a1a] hover:shadow-[3px_3px_0px_0px_#1a1a1a] hover:translate-x-[3px] hover:translate-y-[3px] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="relative scroll-mt-8 text-card-foreground bg-card border-3 border-primary p-6 shadow-[6px_6px_0px_0px_#1a1a1a] hover:shadow-[3px_3px_0px_0px_#1a1a1a] hover:translate-x-[3px] hover:translate-y-[3px] transition-all"
             >
               <time
                 dateTime={article.date}
@@ -45,13 +42,35 @@ export function ArticlesSection() {
               >
                 {article.displayDate}
               </time>
-              <h3 className="mt-2" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{article.title}</h3>
+              <h3 className="mt-2" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+                <a
+                  href={article.url}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="text-inherit no-underline after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-primary"
+                >
+                  {article.title}
+                </a>
+              </h3>
               <p className="mt-1 text-xs uppercase tracking-[0.12em]" style={{ fontFamily: "'Space Mono', monospace" }}>
                 {article.platform}
               </p>
               <p className="mt-3 text-sm text-muted-foreground" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
                 {article.summary}
               </p>
+              {article.featuredIn && (
+                <p className="mt-3 text-sm text-muted-foreground" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+                  Featured in AWS Builder Center’s{" "}
+                  <a
+                    href={article.featuredIn.url}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="relative z-10 text-card-foreground underline underline-offset-2"
+                  >
+                    {article.featuredIn.title}
+                  </a>
+                </p>
+              )}
               {stats[article.url] && (
                 <p className="mt-4 flex items-center gap-4 text-xs text-muted-foreground" style={{ fontFamily: "'Space Mono', monospace" }}>
                   <span className="inline-flex items-center gap-1" title="Likes on AWS Builder Center">
@@ -65,7 +84,7 @@ export function ArticlesSection() {
               <p className="mt-4 inline-flex items-center gap-2 text-xs font-bold" style={{ fontFamily: "'Space Mono', monospace" }}>
                 Read on AWS Builder Center <ExternalLink size={14} aria-hidden="true" />
               </p>
-            </motion.a>
+            </motion.article>
           ))}
         </div>
       </div>

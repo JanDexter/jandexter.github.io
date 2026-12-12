@@ -7,6 +7,7 @@ export interface PortfolioArticle {
   displayDate: string;
   platform: string;
   summary: string;
+  featuredIn?: { title: string; url: string };
 }
 
 export const articles: PortfolioArticle[] = [
@@ -59,6 +60,10 @@ export const articles: PortfolioArticle[] = [
     platform: "AWS Builder Center",
     summary:
       "Lessons from a hands-on workshop where beginners used Kiro's specs, steering, hooks, and agents to build disaster-preparedness apps, deploy them on AWS, and pitch them.",
+    featuredIn: {
+      title: "The Student Builder Edit #02",
+      url: "https://builder.aws.com/content/3NCyjOVfmbzHAGoZ0www4mPyCsy/the-student-builder-edit-02-faster-lambdas-responsible-ai-and-your-path-into-ai-engineering",
+    },
   },
   {
     id: "article-cheaply-build-poc-on-aws",

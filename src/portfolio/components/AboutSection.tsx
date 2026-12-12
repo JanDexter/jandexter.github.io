@@ -1,6 +1,5 @@
 import { motion } from "motion/react";
 import { useInView } from "./useInView";
-import { articles } from "../data/articles";
 import { useEffect, useState } from "react";
 
 const focusAreas = [
@@ -24,9 +23,6 @@ const techStack = [
   "AWS", "AWS CDK", "Lambda", "Aurora Serverless", "SQS", "Terraform", "GCP", "Cloudflare", "Docker",
   "TypeScript", "Node.js", "React", "Next.js", "Python", "Rust", "PostgreSQL", "Redis", "Kiro",
 ];
-
-// Shared card height so stat cards and focus-area cards are visually balanced
-const CARD_H = "min-h-[7.5rem]";
 
 export function AboutSection() {
   const { ref, inView } = useInView(0.2);
@@ -61,7 +57,7 @@ export function AboutSection() {
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-10 md:gap-12 mb-16">
-          {/* Left column: bio + stat cards */}
+          {/* Left column: bio */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -92,25 +88,6 @@ export function AboutSection() {
               I play some video games too, but only if I can do it with friends. 
               If you want to chat about anything from tech to art to game recommendations, feel free to reach out!
             </p>
-
-            {/* Stat cards — same min-height as focus-area cards opposite */}
-            <div className="grid grid-cols-3 gap-3 mt-auto pt-2">
-              {[
-                { num: "17+", label: "Production Apps" },
-                { num: "10", label: "Talks Given" },
-                { num: String(articles.length), label: "Articles Published" },
-              ].map((s) => (
-                <div
-                  key={s.label}
-                  className={`${CARD_H} bg-card border-3 border-primary p-4 shadow-[4px_4px_0px_0px_#C8FF00] flex flex-col justify-between`}
-                >
-                  <div className="text-2xl md:text-[1.7rem] font-bold" style={{ fontFamily: "'Space Mono', monospace" }}>
-                    {s.num}
-                  </div>
-                  <div className="text-xs md:text-sm text-muted-foreground leading-tight">{s.label}</div>
-                </div>
-              ))}
-            </div>
           </motion.div>
 
           {/* Right column: slideshow + focus-area cards */}
@@ -145,7 +122,6 @@ export function AboutSection() {
               </div>
             </div>
 
-            {/* Focus-area cards — 2×2, same min-height as stat cards opposite */}
             <div className="grid grid-cols-2 gap-3">
               {focusAreas.map((item, i) => (
                 <motion.div
@@ -153,7 +129,7 @@ export function AboutSection() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={inView ? { opacity: 1, y: 0 } : {}}
                   transition={{ delay: 0.3 + i * 0.08 }}
-                  className={`${CARD_H} bg-card border-3 border-primary p-4 shadow-[4px_4px_0px_0px_#1a1a1a] flex items-start`}
+                  className="min-h-[7.5rem] bg-card border-3 border-primary p-4 shadow-[4px_4px_0px_0px_#1a1a1a] flex items-start"
                 >
                   <p className="text-xs md:text-[13px] leading-snug" style={{ fontFamily: "'Space Mono', monospace" }}>{item}</p>
                 </motion.div>

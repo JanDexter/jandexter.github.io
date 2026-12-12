@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react";
 import { motion } from "motion/react";
 import { Github, Linkedin, Facebook, Mail, ArrowDown } from "lucide-react";
 import { articles } from "../data/articles";
@@ -15,13 +14,6 @@ function InstagramIcon({ size = 16 }: { size?: number }) {
   );
 }
 
-const roles = [
-  "Cloud and Backend Engineer",
-  "Full Stack Product Engineer",
-  "AWS Student Builder Group Leader",
-  "Digital Artist",
-];
-
 const stats = [
   { value: "17+", label: "Production apps" },
   { value: "10", label: "Talks given" },
@@ -36,26 +28,6 @@ const CHECKER_BG = {
 };
 
 export function HeroSection() {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [displayed, setDisplayed] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const current = roles[roleIndex];
-    let timeout: ReturnType<typeof setTimeout>;
-    if (!isDeleting && displayed.length < current.length) {
-      timeout = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 55);
-    } else if (!isDeleting && displayed.length === current.length) {
-      timeout = setTimeout(() => setIsDeleting(true), 3000);
-    } else if (isDeleting && displayed.length > 0) {
-      timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 25);
-    } else {
-      setIsDeleting(false);
-      setRoleIndex((i) => (i + 1) % roles.length);
-    }
-    return () => clearTimeout(timeout);
-  }, [displayed, isDeleting, roleIndex]);
-
   return (
     <section
       id="hero"
@@ -98,23 +70,28 @@ export function HeroSection() {
               </span>
             </motion.h1>
 
-            {/* Typewriter */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.45 }}
-              className="mb-4 md:mb-6 min-h-[2rem] flex items-center"
+            <p
+              className="mb-4 flex min-h-[2rem] items-center md:mb-6"
               style={{ fontFamily: "'Space Mono', monospace" }}
             >
-              <span className="text-base sm:text-xl md:text-2xl text-foreground/85">
-                {">"} {displayed}
+              <span className="text-base text-foreground/85 sm:text-xl md:text-2xl">
+                <span aria-hidden="true">&gt;</span> Cloud &amp; Backend Engineer
                 <motion.span
+                  aria-hidden="true"
                   animate={{ opacity: [1, 0] }}
                   transition={{ repeat: Infinity, duration: 0.8 }}
-                  className="inline-block w-2.5 h-5 bg-accent ml-1 align-middle"
+                  className="ml-1 inline-block h-5 w-2.5 bg-accent align-middle"
                 />
               </span>
-            </motion.div>
+            </p>
+
+            <a
+              href="#projects"
+              className="mb-6 inline-flex min-h-11 items-center border-3 border-primary bg-[#C8FF00] px-4 py-2 text-sm font-bold text-[#1a1a1a] shadow-[4px_4px_0px_0px_#1a1a1a] transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_0px_#1a1a1a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary dark:shadow-[4px_4px_0px_0px_#ffffff] dark:hover:shadow-[2px_2px_0px_0px_#ffffff] md:mb-7"
+              style={{ fontFamily: "'Space Mono', monospace" }}
+            >
+              View Selected Work
+            </a>
 
             {/* ── Mobile-only image ── */}
             <motion.div
