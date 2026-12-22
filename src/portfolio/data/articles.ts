@@ -12,6 +12,26 @@ export interface PortfolioArticle {
 
 export const articles: PortfolioArticle[] = [
   {
+    id: "article-responsible-autonomy-in-kiro",
+    title: "Responsible Autonomy in Kiro: Separating Agent Memory from Deployment Authority",
+    url: "https://builder.aws.com/content/3NW7dqERDapPd6wEiEVIxCzAcwR/responsible-autonomy-in-kiro-separating-agent-memory-from-deployment-authority",
+    date: "2026-12-22",
+    displayDate: "December 2026",
+    platform: "AWS Builder Center",
+    summary:
+      "Follow a Lambda fix across Kiro IDE, CLI, and Web while managing persistent agent memory, sensitive information, and human approval for deployments.",
+  },
+  {
+    id: "article-api-returned-200-ok",
+    title: "Your API Returned 200 OK. Did It Actually Work?",
+    url: "https://builder.aws.com/content/3Nbc6IjTGHIYSAHNQZvZDlXiawo/your-api-returned-ok-did-it-actually-work",
+    date: "2026-12-17",
+    displayDate: "December 2026",
+    platform: "AWS Builder Center",
+    summary:
+      "Use CloudWatch, X-Ray, and Python examples to uncover Lambda failures that can hide behind successful HTTP responses.",
+  },
+  {
     id: "article-aws-iam-least-privilege",
     title: "It’s Just an IAM User, Right? A Lesson in AWS Least Privilege",
     url: "https://builder.aws.com/content/3NI73YVAdy4ntHV3PP9tcz9yGJF/its-just-an-iam-user-right-a-lesson-in-aws-least-privilege",
@@ -44,7 +64,7 @@ export const articles: PortfolioArticle[] = [
   {
     id: "article-stop-double-bookings-with-dynamodb",
     title: "Who Gets It First? Stop Double Bookings with DynamoDB",
-    url: "https://builder.aws.com/content/3MNYsPl9sJSyPjAO42NHpPk78gZ/who-gets-it-first-stop-double-bookings-with-dynamodb",
+    url: "https://builder.aws.com/content/3MNYsPl9sJSyPjAO42NHpPk78gZ/who-gets-it-first-stop-double-bookings-with-dynamo-db",
     date: "2026-12-01",
     displayDate: "December 2026",
     platform: "AWS Builder Center",
