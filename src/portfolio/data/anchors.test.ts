@@ -17,7 +17,7 @@ describe("portfolio anchors and Builder Center promo", () => {
     expect(resolveAnchorId("#articles")).toBe("articles");
     expect(resolveAnchorId("articles")).toBe("articles");
     expect(resolveAnchorId(`#${BUILDER_CENTER_ANCHOR_ID}`)).toBe(
-      "free-skill-builder-premium"
+      "articles"
     );
     expect(resolveAnchorId("#certifications")).toBe("certifications");
   });
@@ -26,13 +26,13 @@ describe("portfolio anchors and Builder Center promo", () => {
     expect(resolveAnchorId("#article")).toBe("articles");
     expect(resolveAnchorId("article")).toBe("articles");
     expect(resolveAnchorId("#skill-builder-premium")).toBe(
-      "free-skill-builder-premium"
+      "articles"
     );
     expect(resolveAnchorId("#aws-builder-center")).toBe(
-      "free-skill-builder-premium"
+      "articles"
     );
     expect(resolveAnchorId("#aws-student-rewards")).toBe(
-      "free-skill-builder-premium"
+      "articles"
     );
     expect(resolveAnchorId("#talks")).toBe("insights");
     expect(resolveAnchorId("#certs")).toBe("certifications");
@@ -42,7 +42,7 @@ describe("portfolio anchors and Builder Center promo", () => {
   it("handles leading #, mixed case, and URL encoding", () => {
     expect(resolveAnchorId("%23ARTICLE")).toBe("articles");
     expect(resolveAnchorId("#Free%20Skill%20Builder%20Premium")).toBe(
-      "free-skill-builder-premium"
+      "articles"
     );
     expect(resolveAnchorId("")).toBeNull();
     expect(resolveAnchorId("#")).toBeNull();

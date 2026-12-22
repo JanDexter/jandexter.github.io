@@ -4,7 +4,7 @@ import App from "./App";
 
 /**
  * Renders the portfolio root for build-time static HTML prerendering so crawlers
- * receive full section content, articles, and #free-skill-builder-premium HTML.
+ * receive full section content and articles.
  */
 export function renderAppToHtml(): string {
   return renderToString(

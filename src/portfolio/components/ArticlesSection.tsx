@@ -3,7 +3,6 @@ import { ExternalLink, Heart, MessageSquare } from "lucide-react";
 import { useInView } from "./useInView";
 import { articles } from "../data/articles";
 import rawStats from "../data/article-stats.json";
-import { BuilderCenterAd } from "./BuilderCenterAd";
 
 const stats = rawStats as Record<string, { likes: number; comments: number }>;
 
@@ -22,8 +21,6 @@ export function ArticlesSection() {
           </div>
           <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(2rem, 5vw, 3rem)" }}>Articles and Technical Writing</h2>
         </motion.div>
-
-        <BuilderCenterAd />
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {articles.map((article, i) => (

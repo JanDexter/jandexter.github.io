@@ -1,7 +1,7 @@
 /**
  * Post-build SEO script:
  * 1. Prerenders the full React portfolio into dist/index.html so search engines
- *    index #articles, #free-skill-builder-premium, and all portfolio sections.
+ *    index #articles and all portfolio sections.
  * 2. Writes dist/sitemap.xml for https://jandexter.me/.
  *
  * Usage: tsx scripts/postbuild-seo.ts

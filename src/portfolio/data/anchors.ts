@@ -14,36 +14,6 @@ export interface PortfolioAnchor {
 
 const baseAnchors: PortfolioAnchor[] = [
   {
-    id: BUILDER_CENTER_ANCHOR_ID,
-    label: "Free AWS Skill Builder Premium (US$579 Student Rewards)",
-    group: "Featured",
-    description:
-      "1 full year of AWS Skill Builder Premium + guided cloud & AI labs via AWS Builder Center.",
-    keywords: [
-      "free skill builder premium",
-      "aws skill builder premium",
-      "aws builder center",
-      "student rewards",
-      "579",
-      "cloud",
-      "ai",
-      "labs",
-      "sheerid",
-      "student",
-      "free",
-      "invite",
-    ],
-    aliases: [
-      "skill-builder-premium",
-      "free-aws-skill-builder-premium",
-      "aws-builder-center",
-      "builder-center",
-      "aws-student-rewards",
-      "student-rewards",
-      "skill-builder",
-    ],
-  },
-  {
     id: "hero",
     label: "Home",
     group: "Sections",
@@ -79,7 +49,7 @@ const baseAnchors: PortfolioAnchor[] = [
     id: "articles",
     label: "Articles & AWS Builder Center",
     group: "Sections",
-    description: "Free AWS Skill Builder Premium promo & technical writing",
+    description: "Articles and technical writing on AWS Builder Center",
     keywords: [
       "article",
       "articles",
@@ -87,9 +57,12 @@ const baseAnchors: PortfolioAnchor[] = [
       "blog",
       "posts",
       "aws builder center",
-      "free skill builder premium",
     ],
-    aliases: ["article", "writing", "blog", "posts"],
+    aliases: [
+      "article", "writing", "blog", "posts",
+      BUILDER_CENTER_ANCHOR_ID, "skill-builder-premium", "free-aws-skill-builder-premium",
+      "aws-builder-center", "builder-center", "aws-student-rewards", "student-rewards", "skill-builder",
+    ],
   },
   {
     id: "projects",
